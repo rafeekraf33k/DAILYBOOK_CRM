@@ -798,22 +798,22 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen text-black flex flex-col lg:flex-row font-sans antialiased">
+    <div className="min-h-screen text-slate-900 flex flex-col lg:flex-row font-sans antialiased">
       {/* Toast Notification Banner */}
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 flex items-center gap-3 px-4 py-3  shadow-brutal-xl border-2 border-black text-sm font-medium transition-all ${
+          className={`fixed bottom-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl shadow-[0_20px_60px_rgba(31,38,135,0.25)] border backdrop-blur-2xl text-sm font-semibold transition-all ${
             toast.type === 'error'
-              ? 'bg-[#FF4D6D] text-black'
+              ? 'bg-rose-500/70 text-white border-white/40'
               : toast.type === 'info'
-              ? 'bg-[#FFD43B] text-black'
-              : 'bg-[#4ADE80] text-black'
+              ? 'bg-white/[0.65] text-slate-900 border-white/70'
+              : 'bg-emerald-500/70 text-white border-white/40'
           }`}
         >
           {toast.type === 'error' ? (
-            <AlertCircle className="w-5 h-5 text-black shrink-0" />
+            <AlertCircle className="w-5 h-5 text-white shrink-0" />
           ) : (
-            <CheckCircle2 className="w-5 h-5 text-black shrink-0" />
+            <CheckCircle2 className={`w-5 h-5 shrink-0 ${toast.type === 'info' ? 'text-indigo-600' : 'text-white'}`} />
           )}
           <span>{toast.message}</span>
         </div>
@@ -821,25 +821,25 @@ export default function App() {
 
       {/* Confirm Reset Modal */}
       {confirmResetOpen && (
-        <div className="fixed inset-0 z-50 bg-black/55  flex items-center justify-center p-4">
-          <div className="bg-white  max-w-md w-full p-6 shadow-brutal-xl border-2 border-black">
-            <div className="flex items-center gap-3 text-black mb-3">
+        <div className="fixed inset-0 z-50 bg-slate-900/[0.35] backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-white/[0.72] backdrop-blur-2xl rounded-2xl max-w-md w-full p-6 shadow-[0_20px_60px_rgba(31,38,135,0.22)] border border-white/[0.55]">
+            <div className="flex items-center gap-3 text-amber-600 mb-3">
               <RotateCcw className="w-6 h-6" />
-              <h3 className="text-lg font-bold text-black">Reset Demo Data?</h3>
+              <h3 className="text-lg font-bold text-slate-900">Reset Demo Data?</h3>
             </div>
-            <p className="text-sm text-neutral-800 mb-6 leading-relaxed">
+            <p className="text-sm text-slate-600 mb-6 leading-relaxed">
               This will restore all Daybook vouchers, Money/Gold counterparty ledgers, Jewellery tags, Diamond parcels, and Scrap lots back to the initial Dubai showroom dataset.
             </p>
             <div className="flex justify-end gap-3">
               <button
                 onClick={() => setConfirmResetOpen(false)}
-                className="px-4 py-2  text-sm font-medium text-neutral-800 hover:bg-[#E8E8DF]"
+                className="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-white/50"
               >
                 Cancel
               </button>
               <button
                 onClick={handleResetDemoData}
-                className="px-4 py-2  text-sm font-semibold bg-[#FFD43B] text-black hover:bg-[#FFC300] shadow-brutal"
+                className="px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-amber-400 to-orange-500 text-white hover:from-amber-300 hover:to-orange-400 shadow-[0_6px_22px_rgba(31,38,135,0.12)]"
               >
                 Confirm Reset
               </button>
@@ -849,55 +849,55 @@ export default function App() {
       )}
 
       {/* Mobile Header */}
-      <div className="lg:hidden bg-black text-white px-4 py-3 flex items-center justify-between border-b-2 border-black sticky top-0 z-30">
+      <div className="lg:hidden bg-slate-900/[0.55] backdrop-blur-2xl text-white px-4 py-3 flex items-center justify-between border-b border-white/10 sticky top-0 z-30">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 bg-[#FFD43B] border-2 border-white flex items-center justify-center text-black font-black shadow-[3px_3px_0px_0px_#ffffff]">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-400 via-violet-500 to-fuchsia-500 flex items-center justify-center text-white font-black shadow-lg shadow-violet-500/30">
             AV
           </div>
           <div>
             <span className="font-bold tracking-tight text-base">AurumVault</span>
-            <span className="text-[10px] block text-[#FFD43B] uppercase tracking-widest font-bold">Bullion & Jewellery ERP</span>
+            <span className="text-[10px] block text-indigo-200/90 uppercase tracking-widest">Bullion & Jewellery ERP</span>
           </div>
         </div>
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="p-2 bg-[#FFD43B] text-black border-2 border-white shadow-[3px_3px_0px_0px_#ffffff]"
+          className="p-2 rounded-xl bg-white/10 text-white border border-white/[0.15] backdrop-blur-md"
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Obsidian Sidebar */}
+      {/* Glass Sidebar */}
       <aside
         className={`${
           mobileMenuOpen ? 'fixed inset-0 top-14 z-30 block' : 'hidden'
-        } lg:block lg:w-72 lg:shrink-0 bg-black text-white flex flex-col justify-between border-r-2 border-black lg:sticky lg:top-0 lg:h-screen overflow-y-auto`}
+        } lg:block lg:w-72 lg:shrink-0 bg-slate-900/50 backdrop-blur-2xl text-slate-100 flex flex-col justify-between border-r border-white/10 lg:sticky lg:top-0 lg:h-screen overflow-y-auto`}
       >
         <div>
           {/* Brand Header */}
-          <div className="hidden lg:flex items-center gap-3 px-6 py-6 border-b-2 border-[#FFD43B]">
-            <div className="w-10 h-10 bg-[#FFD43B] border-2 border-black flex items-center justify-center text-black font-black text-lg shadow-[4px_4px_0px_0px_#ffffff]">
+          <div className="hidden lg:flex items-center gap-3 px-6 py-6 border-b border-white/10">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-400 via-violet-500 to-fuchsia-500 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-violet-500/30">
               AV
             </div>
             <div>
-              <h1 className="text-white tracking-tight text-lg leading-none">AurumVault</h1>
-              <p className="text-[10px] text-[#FFD43B] tracking-widest uppercase mt-1 font-bold">
+              <h1 className="font-bold text-white tracking-tight text-lg leading-none">AurumVault</h1>
+              <p className="text-[11px] text-indigo-200/90 tracking-widest uppercase mt-1 font-medium">
                 Dubai Jewellery CRM & ERP
               </p>
             </div>
           </div>
 
           {/* Live Gold Spot Ticker Card inside Sidebar */}
-          <div className="mx-4 mt-5 p-4 bg-[#FFD43B] text-black border-2 border-black shadow-[4px_4px_0px_0px_#ffffff]">
+          <div className="mx-4 mt-5 p-4 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/[0.15] shadow-[0_8px_32px_rgba(0,0,0,0.18)]">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-black flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-black animate-pulse" />
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
                 Live Dubai Gold Spot
               </span>
-              <span className="text-[11px] font-bold text-black/70">AED / g</span>
+              <span className="text-[11px] text-slate-300">AED / g</span>
             </div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-xs font-bold text-black">24K:</span>
+              <span className="text-xs font-semibold text-slate-200">24K:</span>
               <input
                 type="number"
                 step="0.50"
@@ -909,27 +909,27 @@ export default function App() {
                     goldSpot24K: Math.max(1, parseFloat(e.target.value) || 0)
                   }))
                 }
-                className="w-full bg-white border-2 border-black px-2.5 py-1.5 text-right font-mono font-bold text-black text-sm outline-none"
+                className="w-full bg-white/10 border border-white/20 focus:border-indigo-300/70 focus:bg-white/[0.15] rounded-lg px-2.5 py-1.5 text-right font-mono font-bold text-amber-200 text-sm outline-none backdrop-blur-md"
               />
             </div>
-            <div className="grid grid-cols-3 gap-1.5 text-center pt-2 border-t-2 border-black">
-              <div className="bg-white border-2 border-black py-1 px-1">
-                <div className="text-[10px] font-bold text-black/70">22K (916)</div>
-                <div className="text-xs font-mono font-bold text-black">{rates['22K']}</div>
+            <div className="grid grid-cols-3 gap-1.5 text-center pt-2 border-t border-white/10">
+              <div className="bg-white/10 rounded-lg py-1 px-1 border border-white/10">
+                <div className="text-[10px] text-slate-300">22K (916)</div>
+                <div className="text-xs font-mono font-semibold text-white">{rates['22K']}</div>
               </div>
-              <div className="bg-white border-2 border-black py-1 px-1">
-                <div className="text-[10px] font-bold text-black/70">18K (750)</div>
-                <div className="text-xs font-mono font-bold text-black">{rates['18K']}</div>
+              <div className="bg-white/10 rounded-lg py-1 px-1 border border-white/10">
+                <div className="text-[10px] text-slate-300">18K (750)</div>
+                <div className="text-xs font-mono font-semibold text-white">{rates['18K']}</div>
               </div>
-              <div className="bg-white border-2 border-black py-1 px-1">
-                <div className="text-[10px] font-bold text-black/70">14K (585)</div>
-                <div className="text-xs font-mono font-bold text-black">{rates['14K']}</div>
+              <div className="bg-white/10 rounded-lg py-1 px-1 border border-white/10">
+                <div className="text-[10px] text-slate-300">14K (585)</div>
+                <div className="text-xs font-mono font-semibold text-white">{rates['14K']}</div>
               </div>
             </div>
           </div>
 
           {/* Navigation Links */}
-          <nav className="px-3 py-5 space-y-1.5">
+          <nav className="px-3 py-5 space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -940,20 +940,20 @@ export default function App() {
                     setActiveTab(item.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-bold transition-all border-2 ${
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                     active
-                      ? 'bg-[#FFD43B] text-black border-black shadow-[4px_4px_0px_0px_#ffffff]'
-                      : 'border-transparent text-neutral-300 hover:text-black hover:bg-[#FFD43B] hover:border-black'
+                      ? 'bg-gradient-to-r from-indigo-500/70 to-violet-500/50 text-white border border-white/20 shadow-[0_6px_20px_rgba(99,102,241,0.35)]'
+                      : 'text-slate-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   <span className="flex items-center gap-3">
-                    <Icon className="w-4 h-4" />
+                    <Icon className={`w-4 h-4 ${active ? 'text-white' : 'text-slate-400'}`} />
                     {item.label}
                   </span>
                   {item.badge !== undefined && (
                     <span
-                      className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border-2 ${
-                        active ? 'bg-black text-[#FFD43B] border-black' : 'bg-neutral-800 text-neutral-100 border-neutral-500'
+                      className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
+                        active ? 'bg-white/20 text-white' : 'bg-white/10 text-slate-300'
                       }`}
                     >
                       {item.badge}
@@ -966,16 +966,16 @@ export default function App() {
         </div>
 
         {/* Bottom Vault Audit Footer */}
-        <div className="p-4 border-t-2 border-[#FFD43B] space-y-3">
-          <div className="flex items-center gap-2 text-xs text-neutral-300 font-medium px-2">
-            <ShieldCheck className="w-4 h-4 text-[#FFD43B] shrink-0" />
+        <div className="p-4 border-t border-white/10 space-y-3">
+          <div className="flex items-center gap-2 text-xs text-slate-300 px-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>14-Column Daybook & Vault Sync</span>
           </div>
           <button
             onClick={() => setConfirmResetOpen(true)}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-bold bg-black hover:bg-[#FFD43B] text-white hover:text-black border-2 border-[#FFD43B] transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 text-slate-100 border border-white/[0.15] backdrop-blur-md transition-colors"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-3.5 h-3.5 text-amber-300" />
             Reset Demo Data
           </button>
         </div>
@@ -1055,22 +1055,22 @@ function DashboardModule({ kpis, rates, appState, enrichedDaybookRows, daybookTo
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-black">Executive Vault & Treasury Overview</h2>
-          <p className="text-sm text-neutral-700 mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Executive Vault & Treasury Overview</h2>
+          <p className="text-sm text-slate-600 mt-0.5">
             Real-time Cash in Hand, Gross Profit, Bullion reserves, counterparty exposures, and showroom stock valuation.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => setActiveTab('daybook')}
-            className="inline-flex items-center gap-2 px-4 py-2.5  bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-brutal transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white text-sm font-semibold shadow-[0_6px_22px_rgba(31,38,135,0.12)] transition-all"
           >
             <BookOpen className="w-4 h-4" />
             Open Daybook Register
           </button>
           <button
             onClick={() => setActiveTab('scrap')}
-            className="inline-flex items-center gap-2 px-4 py-2.5  bg-[#FFD43B] hover:bg-[#FFC300] text-black text-sm font-semibold shadow-brutal transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-white text-sm font-semibold shadow-[0_6px_22px_rgba(31,38,135,0.12)] transition-all"
           >
             <Flame className="w-4 h-4" />
             Old Gold Buyback
@@ -1081,74 +1081,74 @@ function DashboardModule({ kpis, rates, appState, enrichedDaybookRows, daybookTo
       {/* Primary KPI Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         {/* Card 1: Cash in Hand */}
-        <div className="bg-white  p-5 border-2 border-black shadow-brutal">
+        <div className="bg-white/[0.55] backdrop-blur-xl rounded-2xl p-5 border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)]">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-700">Closing Cash In Hand</span>
-            <div className="w-9 h-9  bg-[#86EFAC] text-emerald-700 flex items-center justify-center">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">Closing Cash In Hand</span>
+            <div className="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-700 flex items-center justify-center">
               <Building2 className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-black">{fmtAED(kpis.cashAndBank)}</div>
-          <p className="text-xs text-neutral-700 mt-2 flex items-center gap-1.5">
+          <div className="text-2xl font-bold font-mono tabular-nums text-slate-900">{fmtAED(kpis.cashAndBank)}</div>
+          <p className="text-xs text-slate-600 mt-2 flex items-center gap-1.5">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" />
             Synced with Daybook Register
           </p>
         </div>
 
         {/* Card 2: Fine Gold Vault Position */}
-        <div className="bg-[#FFD43B] text-black p-5 border-2 border-black shadow-brutal-lg">
+        <div className="bg-gradient-to-br from-indigo-500/80 via-violet-500/75 to-fuchsia-500/75 backdrop-blur-xl text-white rounded-2xl p-5 border border-white/30 shadow-[0_12px_40px_rgba(99,102,241,0.35)]">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-black">Fine Gold Vault (24K Eq.)</span>
-            <div className="w-9 h-9 bg-black text-[#FFD43B] border-2 border-black flex items-center justify-center">
+            <span className="text-xs font-semibold uppercase tracking-wider text-white/90">Fine Gold Vault (24K Eq.)</span>
+            <div className="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center">
               <Coins className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black font-mono tabular-nums text-black">
+          <div className="text-2xl font-bold font-mono tabular-nums text-white">
             {fmtGrams(kpis.bullionVaultFineGrams)}
           </div>
-          <p className="text-xs font-bold text-black/70 mt-2 font-mono tabular-nums">
+          <p className="text-xs text-white/75 mt-2 font-mono tabular-nums">
             Spot Value: {fmtAED(kpis.bullionVaultFineGrams * rates['24K'])}
           </p>
         </div>
 
         {/* Card 3: Daybook Sales & Gross Profit */}
-        <div className="bg-white  p-5 border-2 border-black shadow-brutal">
+        <div className="bg-white/[0.55] backdrop-blur-xl rounded-2xl p-5 border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)]">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-700">Daybook Sales & Profit</span>
-            <div className="w-9 h-9  bg-[#93C5FD] text-black flex items-center justify-center">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">Daybook Sales & Profit</span>
+            <div className="w-9 h-9 rounded-xl bg-blue-400/20 text-blue-700 flex items-center justify-center">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-neutral-700">Total Sales:</span>
-              <span className="font-mono font-bold tabular-nums text-black">{fmtAED(kpis.totalSales)}</span>
+              <span className="text-slate-600">Total Sales:</span>
+              <span className="font-mono font-bold tabular-nums text-slate-900">{fmtAED(kpis.totalSales)}</span>
             </div>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-neutral-700">Net Profit:</span>
+              <span className="text-slate-600">Net Profit:</span>
               <span className="font-mono font-bold tabular-nums text-emerald-700">+{fmtAED(kpis.totalProfit)}</span>
             </div>
           </div>
         </div>
 
         {/* Card 4: Money & Metal Receivable / Payable */}
-        <div className="bg-white  p-5 border-2 border-black shadow-brutal">
+        <div className="bg-white/[0.55] backdrop-blur-xl rounded-2xl p-5 border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)]">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-700">Party Receivables / Payables</span>
-            <div className="w-9 h-9  bg-[#FFE066] text-black flex items-center justify-center">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">Party Receivables / Payables</span>
+            <div className="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-700 flex items-center justify-center">
               <Scale className="w-4 h-4" />
             </div>
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-neutral-700">Money Rec / Pay:</span>
+              <span className="text-slate-600">Money Rec / Pay:</span>
               <span className="font-mono font-bold tabular-nums text-xs">
                 <span className="text-emerald-700">{fmtAED(kpis.moneyReceivable)}</span> /{' '}
                 <span className="text-rose-700">{fmtAED(kpis.moneyPayable)}</span>
               </span>
             </div>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-neutral-700">Gold Rec / Pay:</span>
+              <span className="text-slate-600">Gold Rec / Pay:</span>
               <span className="font-mono font-bold tabular-nums text-xs">
                 <span className="text-emerald-700">{kpis.goldReceivable.toFixed(1)}g</span> /{' '}
                 <span className="text-rose-700">{kpis.goldPayable.toFixed(1)}g</span>
@@ -1162,54 +1162,54 @@ function DashboardModule({ kpis, rates, appState, enrichedDaybookRows, daybookTo
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div
           onClick={() => setActiveTab('jewellery')}
-          className="cursor-pointer bg-white hover:border-black transition-all  p-5 border-2 border-black shadow-brutal flex items-center justify-between"
+          className="cursor-pointer bg-white/[0.55] backdrop-blur-xl hover:border-white/90 transition-all rounded-2xl p-5 border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] flex items-center justify-between"
         >
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-600">Finished Jewellery Stock</span>
-            <div className="text-xl font-bold font-mono tabular-nums text-black mt-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">Finished Jewellery Stock</span>
+            <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
               {fmtAED(kpis.jewelleryStockAED)}
             </div>
-            <div className="text-xs text-black font-medium mt-1">
+            <div className="text-xs text-amber-700 font-medium mt-1">
               Fine Gold Content: {fmtGrams(kpis.jewelleryFineGrams)}
             </div>
           </div>
-          <div className="w-11 h-11  bg-[#FFE066] text-black flex items-center justify-center">
+          <div className="w-11 h-11 rounded-2xl bg-amber-400/20 text-amber-600 flex items-center justify-center">
             <Sparkles className="w-5 h-5" />
           </div>
         </div>
 
         <div
           onClick={() => setActiveTab('diamonds')}
-          className="cursor-pointer bg-white hover:border-black transition-all  p-5 border-2 border-black shadow-brutal flex items-center justify-between"
+          className="cursor-pointer bg-white/[0.55] backdrop-blur-xl hover:border-white/90 transition-all rounded-2xl p-5 border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] flex items-center justify-between"
         >
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-600">Loose Diamond & GIA Vault</span>
-            <div className="text-xl font-bold font-mono tabular-nums text-black mt-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">Loose Diamond & GIA Vault</span>
+            <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
               {fmtAED(kpis.diamondStockAED)}
             </div>
-            <div className="text-xs text-neutral-700 font-medium mt-1">
+            <div className="text-xs text-slate-600 font-medium mt-1">
               {appState.diamondStock.filter((d) => d.status !== 'Sold').reduce((a, b) => a + b.carats, 0).toFixed(2)} Total Carats Available
             </div>
           </div>
-          <div className="w-11 h-11  bg-[#7DD3FC] text-black flex items-center justify-center">
+          <div className="w-11 h-11 rounded-2xl bg-sky-400/20 text-sky-600 flex items-center justify-center">
             <Gem className="w-5 h-5" />
           </div>
         </div>
 
         <div
           onClick={() => setActiveTab('scrap')}
-          className="cursor-pointer bg-white hover:border-black transition-all  p-5 border-2 border-black shadow-brutal flex items-center justify-between"
+          className="cursor-pointer bg-white/[0.55] backdrop-blur-xl hover:border-white/90 transition-all rounded-2xl p-5 border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] flex items-center justify-between"
         >
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-600">Scrap & Meltable Vault</span>
-            <div className="text-xl font-bold font-mono tabular-nums text-black mt-1">
-              {fmtGrams(kpis.scrapFineGrams)} <span className="text-xs font-sans font-normal text-neutral-700">24K eq.</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">Scrap & Meltable Vault</span>
+            <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
+              {fmtGrams(kpis.scrapFineGrams)} <span className="text-xs font-sans font-normal text-slate-600">24K eq.</span>
             </div>
-            <div className="text-xs text-black font-medium mt-1">
+            <div className="text-xs text-amber-700 font-medium mt-1">
               Est. Bullion Value: {fmtAED(kpis.scrapFineGrams * rates['24K'])}
             </div>
           </div>
-          <div className="w-11 h-11  bg-[#FDBA74] text-black flex items-center justify-center">
+          <div className="w-11 h-11 rounded-2xl bg-orange-400/20 text-orange-600 flex items-center justify-center">
             <Flame className="w-5 h-5" />
           </div>
         </div>
@@ -1218,56 +1218,56 @@ function DashboardModule({ kpis, rates, appState, enrichedDaybookRows, daybookTo
       {/* Recent Daybook Register Feed & Counterparty Exposure Summary */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Recent Daybook Register Feed */}
-        <div className="xl:col-span-2 bg-white  border-2 border-black shadow-brutal overflow-hidden">
-          <div className="px-6 py-4 border-b-2 border-black flex items-center justify-between">
+        <div className="xl:col-span-2 bg-white/[0.55] backdrop-blur-xl rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] overflow-hidden">
+          <div className="px-6 py-4 border-b border-white/40 flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-black">Recent Daybook Register Entries</h3>
-              <p className="text-xs text-neutral-700">Latest sales, purchases, receipts, payments & expenses</p>
+              <h3 className="font-bold text-slate-900">Recent Daybook Register Entries</h3>
+              <p className="text-xs text-slate-600">Latest sales, purchases, receipts, payments & expenses</p>
             </div>
             <button
               onClick={() => setActiveTab('daybook')}
-              className="text-xs font-semibold text-black hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-indigo-600 hover:underline flex items-center gap-1"
             >
               Open Full 14-Column Sheet <ChevronRight className="w-4 h-4" />
             </button>
           </div>
-          <div className="divide-y divide-black">
+          <div className="divide-y divide-white/30">
             {[...enrichedDaybookRows].reverse().slice(0, 6).map((row) => {
               const badge =
                 row.creditSale > 0
-                  ? { label: 'CREDIT SALE', amt: row.creditSale, cls: 'bg-[#93C5FD] text-black border-black' }
+                  ? { label: 'CREDIT SALE', amt: row.creditSale, cls: 'bg-blue-400/20 text-blue-700 border-blue-400/[0.35]' }
                   : row.cashSale > 0
-                  ? { label: 'CASH SALE', amt: row.cashSale, cls: 'bg-[#86EFAC] text-emerald-700 border-black' }
+                  ? { label: 'CASH SALE', amt: row.cashSale, cls: 'bg-emerald-400/20 text-emerald-700 border-emerald-400/[0.35]' }
                   : row.creditPurchase > 0
-                  ? { label: 'CREDIT PURCHASE', amt: row.creditPurchase, cls: 'bg-[#C4B5FD] text-black border-black' }
+                  ? { label: 'CREDIT PURCHASE', amt: row.creditPurchase, cls: 'bg-purple-400/20 text-purple-700 border-purple-400/[0.35]' }
                   : row.cashPurchase > 0
-                  ? { label: 'CASH PURCHASE', amt: row.cashPurchase, cls: 'bg-[#FFE066] text-black border-black' }
+                  ? { label: 'CASH PURCHASE', amt: row.cashPurchase, cls: 'bg-amber-400/20 text-amber-800 border-amber-400/30' }
                   : row.cashReceived > 0
-                  ? { label: 'CASH RECEIVED', amt: row.cashReceived, cls: 'bg-[#5EEAD4] text-black border-black' }
+                  ? { label: 'CASH RECEIVED', amt: row.cashReceived, cls: 'bg-teal-400/20 text-teal-700 border-teal-400/[0.35]' }
                   : row.payment > 0
-                  ? { label: 'PAYMENT', amt: row.payment, cls: 'bg-[#FDA4AF] text-rose-700 border-black' }
-                  : { label: 'EXPENSE', amt: row.expenses, cls: 'bg-[#EFEFE8] text-neutral-900 border-black' };
+                  ? { label: 'PAYMENT', amt: row.payment, cls: 'bg-rose-400/20 text-rose-700 border-rose-400/[0.35]' }
+                  : { label: 'EXPENSE', amt: row.expenses, cls: 'bg-white/40 text-slate-700 border-white/[0.55]' };
 
               return (
-                <div key={row.id} className="p-4 sm:px-6 hover:bg-[#FFF3BF] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div key={row.id} className="p-4 sm:px-6 hover:bg-white/30 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-bold px-2 py-0.5  bg-black text-white">
+                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-900/80 text-white">
                         {row.ref}
                       </span>
-                      <span className="text-[11px] font-mono px-2 py-0.5  bg-[#EFEFE8] text-neutral-800">
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/40 text-slate-600">
                         Folio: {row.folio}
                       </span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5  border-2 border-black ${badge.cls}`}>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${badge.cls}`}>
                         {badge.label}
                       </span>
-                      <span className="text-xs text-neutral-600">• {row.date}</span>
+                      <span className="text-xs text-slate-600">• {row.date}</span>
                     </div>
-                    <p className="text-sm font-medium text-black mt-1">{row.particulars}</p>
+                    <p className="text-sm font-medium text-slate-800 mt-1">{row.particulars}</p>
                   </div>
                   <div className="text-left sm:text-right shrink-0">
-                    <div className="font-mono font-bold tabular-nums text-black text-sm">{fmtAED(badge.amt)}</div>
-                    <div className="font-mono text-[11px] text-neutral-700 mt-0.5">
+                    <div className="font-mono font-bold tabular-nums text-slate-900 text-sm">{fmtAED(badge.amt)}</div>
+                    <div className="font-mono text-[11px] text-slate-600 mt-0.5">
                       Cash Bal: {fmtAED(row.cashInHand)}
                     </div>
                   </div>
@@ -1278,38 +1278,38 @@ function DashboardModule({ kpis, rates, appState, enrichedDaybookRows, daybookTo
         </div>
 
         {/* Key Party Dual-Unit Snapshot */}
-        <div className="bg-white  border-2 border-black shadow-brutal overflow-hidden">
-          <div className="px-6 py-4 border-b-2 border-black flex items-center justify-between">
+        <div className="bg-white/[0.55] backdrop-blur-xl rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] overflow-hidden">
+          <div className="px-6 py-4 border-b border-white/40 flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-black">Counterparty Positions</h3>
-              <p className="text-xs text-neutral-700">Dual AED & Fine Gold balances</p>
+              <h3 className="font-bold text-slate-900">Counterparty Positions</h3>
+              <p className="text-xs text-slate-600">Dual AED & Fine Gold balances</p>
             </div>
             <button
               onClick={() => setActiveTab('ledgers')}
-              className="text-xs font-semibold text-black hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-amber-700 hover:text-amber-800 flex items-center gap-1"
             >
               All Ledgers <ChevronRight className="w-4 h-4" />
             </button>
           </div>
-          <div className="divide-y divide-black">
+          <div className="divide-y divide-white/30">
             {appState.parties.map((p) => (
-              <div key={p.id} className="p-4 hover:bg-[#FFF3BF]">
+              <div key={p.id} className="p-4 hover:bg-white/25">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-sm text-black">{p.name}</span>
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#EFEFE8] text-neutral-800 font-medium">
+                  <span className="font-semibold text-sm text-slate-900">{p.name}</span>
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/40 text-slate-600 font-medium">
                     {p.type}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-2 mt-2.5 pt-2 border-t-2 border-black text-xs">
+                <div className="grid grid-cols-2 gap-2 mt-2.5 pt-2 border-t border-white/40 text-xs">
                   <div>
-                    <span className="text-neutral-600 block">Money (AED)</span>
+                    <span className="text-slate-600 block">Money (AED)</span>
                     <span
                       className={`font-mono font-bold tabular-nums ${
                         p.moneyBalance > 0
                           ? 'text-emerald-700'
                           : p.moneyBalance < 0
                           ? 'text-rose-700'
-                          : 'text-neutral-700'
+                          : 'text-slate-600'
                       }`}
                     >
                       {p.moneyBalance > 0 ? '+' : ''}
@@ -1317,14 +1317,14 @@ function DashboardModule({ kpis, rates, appState, enrichedDaybookRows, daybookTo
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-neutral-600 block">Fine Gold (24K)</span>
+                    <span className="text-slate-600 block">Fine Gold (24K)</span>
                     <span
                       className={`font-mono font-bold tabular-nums ${
                         p.goldBalance > 0
                           ? 'text-emerald-700'
                           : p.goldBalance < 0
                           ? 'text-rose-700'
-                          : 'text-neutral-700'
+                          : 'text-slate-600'
                       }`}
                     >
                       {p.goldBalance > 0 ? '+' : ''}
@@ -1539,15 +1539,15 @@ function DaybookModule({
       {/* Page Title & Action Strip */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-black">Daily Daybook Register (14-Column Sheet)</h2>
-          <p className="text-sm text-neutral-700 mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Daily Daybook Register (14-Column Sheet)</h2>
+          <p className="text-sm text-slate-600 mt-0.5">
             Spreadsheet-grade daily register with column filter dropdowns, running Cash in Hand, Cost, Profit, and Party Ledger sync.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Opening Cash in Hand Editor */}
-          <div className="flex items-center gap-2 bg-white px-3.5 py-2  border-2 border-black shadow-brutal-sm">
-            <span className="text-xs font-bold uppercase text-neutral-700">Opening Cash:</span>
+          <div className="flex items-center gap-2 bg-white/[0.55] backdrop-blur-xl px-3.5 py-2 rounded-xl border border-white/[0.55] shadow-[0_2px_10px_rgba(31,38,135,0.10)]">
+            <span className="text-xs font-bold uppercase text-slate-600">Opening Cash:</span>
             <input
               type="number"
               step="100"
@@ -1558,13 +1558,13 @@ function DaybookModule({
                   openingCashInHand: parseFloat(e.target.value) || 0
                 }))
               }
-              className="w-28 text-right font-mono font-bold text-sm text-black border-b-2 border-black focus:border-black outline-none"
+              className="w-28 text-right font-mono font-bold text-sm text-indigo-600 border-b border-white/[0.45] focus:border-indigo-400/70 outline-none"
             />
           </div>
 
           <button
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-2 px-4 py-2.5  bg-[#4ADE80] hover:bg-[#22C55E] text-black text-xs font-semibold shadow-brutal transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-xs font-semibold shadow-[0_6px_22px_rgba(31,38,135,0.12)] transition-colors"
           >
             <Download className="w-4 h-4" />
             Export Excel CSV
@@ -1575,29 +1575,29 @@ function DaybookModule({
       {/* Quick Transaction Entry Ribbon */}
       <form
         onSubmit={handlePostQuickEntry}
-        className="bg-white  border-2 border-black shadow-brutal p-4 space-y-3"
+        className="bg-white/[0.55] backdrop-blur-xl rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] p-4 space-y-3"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-black">
-          <span className="text-xs font-bold uppercase tracking-wider text-black flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/40">
+          <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">
             <Plus className="w-4 h-4" />
             New Daybook Row Entry (Auto-Routes to Column & Syncs Party Ledger)
           </span>
           <div className="flex flex-wrap gap-1.5">
             {[
-              { id: 'CASH_SALE', label: 'Cash Sale', activeCls: 'bg-[#4ADE80] text-black' },
-              { id: 'CREDIT_SALE', label: 'Credit Sale', activeCls: 'bg-[#2563EB] text-white' },
-              { id: 'CASH_PURCHASE', label: 'Cash Purchase', activeCls: 'bg-[#FFD43B] text-black' },
-              { id: 'CREDIT_PURCHASE', label: 'Credit Purchase', activeCls: 'bg-[#C084FC] text-black' },
-              { id: 'CASH_RECEIVED', label: 'Cash Received', activeCls: 'bg-[#2DD4BF] text-black' },
-              { id: 'PAYMENT', label: 'Payment', activeCls: 'bg-[#FB7185] text-black' },
-              { id: 'EXPENSES', label: 'Expenses', activeCls: 'bg-[#18181B] text-white' }
+              { id: 'CASH_SALE', label: 'Cash Sale', activeCls: 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white' },
+              { id: 'CREDIT_SALE', label: 'Credit Sale', activeCls: 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white' },
+              { id: 'CASH_PURCHASE', label: 'Cash Purchase', activeCls: 'bg-gradient-to-r from-amber-400 to-orange-500 text-white' },
+              { id: 'CREDIT_PURCHASE', label: 'Credit Purchase', activeCls: 'bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white' },
+              { id: 'CASH_RECEIVED', label: 'Cash Received', activeCls: 'bg-gradient-to-r from-teal-400 to-cyan-500 text-white' },
+              { id: 'PAYMENT', label: 'Payment', activeCls: 'bg-gradient-to-r from-rose-500 to-pink-500 text-white' },
+              { id: 'EXPENSES', label: 'Expenses', activeCls: 'bg-white/10 text-white' }
             ].map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => handleTxTypeChange(t.id)}
-                className={`px-3 py-1  text-xs font-semibold transition-all ${
-                  txType === t.id ? t.activeCls : 'bg-[#EFEFE8] text-neutral-800 hover:bg-[#DCDCD0]'
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
+                  txType === t.id ? t.activeCls : 'bg-white/40 text-slate-600 hover:bg-white/60'
                 }`}
               >
                 {t.label}
@@ -1608,34 +1608,34 @@ function DaybookModule({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
           <div className="lg:col-span-2">
-            <label className="block text-[11px] font-semibold text-neutral-700 mb-1">DATE</label>
+            <label className="block text-[11px] font-semibold text-slate-600 mb-1">DATE</label>
             <input
               type="date"
               required
               value={entryDate}
               onChange={(e) => setEntryDate(e.target.value)}
-              className="w-full px-2.5 py-2  border-2 border-black text-xs font-mono"
+              className="w-full px-2.5 py-2 rounded-xl border border-white/[0.45] text-xs font-mono"
             />
           </div>
 
           <div className="lg:col-span-3">
-            <label className="block text-[11px] font-semibold text-neutral-700 mb-1">PARTICULARS (Item / Description)</label>
+            <label className="block text-[11px] font-semibold text-slate-600 mb-1">PARTICULARS (Item / Description)</label>
             <input
               type="text"
               required
               placeholder="e.g., 22K Bridal Set Sale or Bullion Purchase..."
               value={particulars}
               onChange={(e) => setParticulars(e.target.value)}
-              className="w-full px-3 py-2  border-2 border-black text-xs"
+              className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-xs"
             />
           </div>
 
           <div className="lg:col-span-2">
-            <label className="block text-[11px] font-semibold text-neutral-700 mb-1">PARTY LEDGER (Optional)</label>
+            <label className="block text-[11px] font-semibold text-slate-600 mb-1">PARTY LEDGER (Optional)</label>
             <select
               value={counterpartyId}
               onChange={(e) => setCounterpartyId(e.target.value)}
-              className="w-full px-2.5 py-2  border-2 border-black text-xs bg-white"
+              className="w-full px-2.5 py-2 rounded-xl border border-white/[0.45] text-xs bg-white/[0.55] backdrop-blur-xl"
             >
               <option value="">-- Walk-in / Cash --</option>
               {appState.parties.map((p) => (
@@ -1647,29 +1647,29 @@ function DaybookModule({
           </div>
 
           <div className="lg:col-span-1">
-            <label className="block text-[11px] font-semibold text-neutral-700 mb-1">REF</label>
+            <label className="block text-[11px] font-semibold text-slate-600 mb-1">REF</label>
             <input
               type="text"
               required
               value={refCode}
               onChange={(e) => setRefCode(e.target.value)}
-              className="w-full px-2.5 py-2  border-2 border-black text-xs font-mono text-center"
+              className="w-full px-2.5 py-2 rounded-xl border border-white/[0.45] text-xs font-mono text-center"
             />
           </div>
 
           <div className="lg:col-span-1">
-            <label className="block text-[11px] font-semibold text-neutral-700 mb-1">FOLIO</label>
+            <label className="block text-[11px] font-semibold text-slate-600 mb-1">FOLIO</label>
             <input
               type="text"
               required
               value={folioCode}
               onChange={(e) => setFolioCode(e.target.value)}
-              className="w-full px-2.5 py-2  border-2 border-black text-xs font-mono text-center"
+              className="w-full px-2.5 py-2 rounded-xl border border-white/[0.45] text-xs font-mono text-center"
             />
           </div>
 
           <div className="lg:col-span-1">
-            <label className="block text-[11px] font-semibold text-neutral-700 mb-1">AMOUNT (AED)</label>
+            <label className="block text-[11px] font-semibold text-slate-600 mb-1">AMOUNT (AED)</label>
             <input
               type="number"
               step="0.01"
@@ -1678,13 +1678,13 @@ function DaybookModule({
               placeholder="0.00"
               value={amountAED}
               onChange={(e) => setAmountAED(e.target.value)}
-              className="w-full px-2.5 py-2  border-2 border-black text-xs font-mono font-bold text-right"
+              className="w-full px-2.5 py-2 rounded-xl border border-white/[0.45] text-xs font-mono font-bold text-right"
             />
           </div>
 
           {(txType === 'CASH_SALE' || txType === 'CREDIT_SALE') ? (
             <div className="lg:col-span-1">
-              <label className="block text-[11px] font-semibold text-neutral-700 mb-1">COST (AED)</label>
+              <label className="block text-[11px] font-semibold text-slate-600 mb-1">COST (AED)</label>
               <input
                 type="number"
                 step="0.01"
@@ -1692,12 +1692,12 @@ function DaybookModule({
                 placeholder="0.00"
                 value={costAED}
                 onChange={(e) => setCostAED(e.target.value)}
-                className="w-full px-2.5 py-2  border-2 border-black text-xs font-mono text-right"
+                className="w-full px-2.5 py-2 rounded-xl border border-white/[0.45] text-xs font-mono text-right"
               />
             </div>
           ) : (
             <div className="lg:col-span-1">
-              <label className="block text-[11px] font-semibold text-neutral-700 mb-1">GOLD (g)</label>
+              <label className="block text-[11px] font-semibold text-slate-600 mb-1">GOLD (g)</label>
               <input
                 type="number"
                 step="0.001"
@@ -1705,7 +1705,7 @@ function DaybookModule({
                 placeholder="0.000"
                 value={grossWeight}
                 onChange={(e) => setGrossWeight(e.target.value)}
-                className="w-full px-2.5 py-2  border-2 border-black text-xs font-mono text-right"
+                className="w-full px-2.5 py-2 rounded-xl border border-white/[0.45] text-xs font-mono text-right"
               />
             </div>
           )}
@@ -1713,7 +1713,7 @@ function DaybookModule({
           <div className="lg:col-span-1">
             <button
               type="submit"
-              className="w-full py-2 px-3  bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-brutal transition-colors"
+              className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white text-xs font-bold shadow-[0_8px_32px_rgba(31,38,135,0.12)] transition-colors"
             >
               Add Row
             </button>
@@ -1722,25 +1722,25 @@ function DaybookModule({
       </form>
 
       {/* Search & Filter Reset Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-2.5  border-2 border-black">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white/[0.55] backdrop-blur-xl px-4 py-2.5 rounded-xl border border-white/60">
         <div className="relative flex-1 min-w-[220px] max-w-md">
-          <Search className="w-4 h-4 text-neutral-600 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Quick filter across Date, Particulars, Ref, Folio..."
             value={globalSearch}
             onChange={(e) => setGlobalSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5  border-2 border-black text-xs outline-none focus:border-black"
+            className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-white/[0.55] text-xs outline-none focus:border-indigo-400/70"
           />
         </div>
         <div className="flex items-center gap-3 text-xs">
-          <span className="text-neutral-700">
-            Showing <strong className="text-black">{displayedRows.length}</strong> of {enrichedDaybookRows.length} rows
+          <span className="text-slate-600">
+            Showing <strong className="text-slate-900">{displayedRows.length}</strong> of {enrichedDaybookRows.length} rows
           </span>
           {(activeFilterCount > 0 || sortConfig.key || globalSearch) && (
             <button
               onClick={clearAllFilters}
-              className="px-2.5 py-1  bg-[#FDA4AF] text-rose-700 font-semibold border-2 border-black hover:bg-[#FB7185]"
+              className="px-2.5 py-1 rounded-lg bg-rose-400/20 text-rose-700 font-semibold border border-rose-400/[0.35] hover:bg-rose-300/30"
             >
               Clear Filters ({activeFilterCount + (sortConfig.key ? 1 : 0)})
             </button>
@@ -1751,12 +1751,12 @@ function DaybookModule({
       {/* ==================================================================== */}
       {/* ROYAL BLUE HEADER 14-COLUMN EXCEL DAYBOOK SHEET (MATCHING IMAGE)     */}
       {/* ==================================================================== */}
-      <div className="bg-white  border-2 border-black shadow-brutal overflow-hidden">
+      <div className="bg-white/[0.55] backdrop-blur-xl rounded-xl border-2 border-white/40 shadow-[0_12px_36px_rgba(31,38,135,0.16)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-xs">
             <thead>
-              <tr className="bg-[#FFD43B] text-black select-none">
-                {DAYBOOK_COLUMNS.map((col) => {
+              <tr className="bg-indigo-500/75 text-white select-none">
+                {DAYBOOK_COLUMNS.map((col, colIdx) => {
                   const hasFilter =
                     columnFilters[col.key] &&
                     (columnFilters[col.key].mode !== 'ALL' || columnFilters[col.key].text);
@@ -1765,10 +1765,10 @@ function DaybookModule({
                   return (
                     <th
                       key={col.key}
-                      className={`relative border-2 border-black px-2.5 py-3.5 font-extrabold tracking-wide text-[11px] ${col.width} align-middle`}
+                      className={`relative border border-white/40 px-2.5 py-3.5 font-extrabold tracking-wide text-[11px] ${col.width} align-middle`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="underline decoration-slate-950 decoration-1 underline-offset-2 mx-auto">
+                        <span className="underline decoration-white/80 decoration-1 underline-offset-2 mx-auto">
                           {col.label}
                         </span>
 
@@ -1777,10 +1777,10 @@ function DaybookModule({
                           type="button"
                           onClick={() => setOpenDropdownCol(isDropdownOpen ? null : col.key)}
                           title={`Filter & Sort ${col.label}`}
-                          className={`w-4 h-4  flex items-center justify-center border-2 border-black shadow-brutal-sm shrink-0 transition-colors ${
+                          className={`w-4 h-4 rounded-[2px] flex items-center justify-center border shadow-[0_2px_10px_rgba(31,38,135,0.10)] shrink-0 transition-colors ${
                             hasFilter
-                              ? 'bg-[#FFD43B] border-black text-black'
-                              : 'bg-white border-black text-neutral-900 hover:bg-[#E8E8DF]'
+                              ? 'bg-white/75 border-white/90 text-indigo-700'
+                              : 'bg-white/60 border-white/80 text-slate-700 hover:bg-white'
                           }`}
                         >
                           <span className="text-[8px] leading-none">▼</span>
@@ -1791,14 +1791,14 @@ function DaybookModule({
                       {isDropdownOpen && (
                         <div
                           onClick={(e) => e.stopPropagation()}
-                          className="absolute right-0 top-full mt-1 w-56 bg-white  shadow-brutal-xl border-2 border-black z-40 p-3 text-left font-normal text-black"
+                          className={`absolute ${colIdx < 2 ? 'left-0' : 'right-0'} top-full mt-1 w-56 bg-white/80 backdrop-blur-2xl rounded-xl shadow-[0_20px_60px_rgba(31,38,135,0.25)] border border-white/70 z-40 p-3 text-left font-normal text-slate-800`}
                         >
-                          <div className="text-[11px] font-bold uppercase text-neutral-700 mb-2 pb-1 border-b-2 border-black flex items-center justify-between">
+                          <div className="text-[11px] font-bold uppercase text-slate-600 mb-2 pb-1 border-b border-white/40 flex items-center justify-between">
                             <span>{col.label} Options</span>
                             <button
                               type="button"
                               onClick={() => setOpenDropdownCol(null)}
-                              className="text-neutral-600 hover:text-black"
+                              className="text-slate-600 hover:text-slate-700"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
@@ -1811,9 +1811,9 @@ function DaybookModule({
                                 setSortConfig({ key: col.key, direction: 'asc' });
                                 setOpenDropdownCol(null);
                               }}
-                              className="w-full text-left px-2 py-1.5  hover:bg-[#93C5FD] text-xs flex items-center gap-2"
+                              className="w-full text-left px-2 py-1.5 rounded hover:bg-blue-300/25 text-xs flex items-center gap-2"
                             >
-                              <ArrowUpDown className="w-3.5 h-3.5 text-black" />
+                              <ArrowUpDown className="w-3.5 h-3.5 text-indigo-600" />
                               Sort Ascending (A→Z / 0→9)
                             </button>
                             <button
@@ -1822,16 +1822,16 @@ function DaybookModule({
                                 setSortConfig({ key: col.key, direction: 'desc' });
                                 setOpenDropdownCol(null);
                               }}
-                              className="w-full text-left px-2 py-1.5  hover:bg-[#93C5FD] text-xs flex items-center gap-2"
+                              className="w-full text-left px-2 py-1.5 rounded hover:bg-blue-300/25 text-xs flex items-center gap-2"
                             >
-                              <ArrowUpDown className="w-3.5 h-3.5 text-black" />
+                              <ArrowUpDown className="w-3.5 h-3.5 text-indigo-600" />
                               Sort Descending (Z→A / 9→0)
                             </button>
                           </div>
 
                           {col.isNumeric && (
-                            <div className="mb-2.5 pt-2 border-t-2 border-black space-y-1">
-                              <span className="text-[10px] font-bold uppercase text-neutral-600 block">Value Filter</span>
+                            <div className="mb-2.5 pt-2 border-t border-white/40 space-y-1">
+                              <span className="text-[10px] font-bold uppercase text-slate-600 block">Value Filter</span>
                               {[
                                 { id: 'ALL', label: 'Show All Rows' },
                                 { id: 'NON_ZERO', label: 'Non-Zero Entries Only' },
@@ -1847,10 +1847,10 @@ function DaybookModule({
                                     }));
                                     setOpenDropdownCol(null);
                                   }}
-                                  className={`w-full text-left px-2 py-1  text-xs ${
+                                  className={`w-full text-left px-2 py-1 rounded text-xs ${
                                     (columnFilters[col.key]?.mode || 'ALL') === opt.id
-                                      ? 'bg-black text-[#FFD43B] font-bold'
-                                      : 'hover:bg-[#E8E8DF]'
+                                      ? 'bg-indigo-500/80 text-white font-semibold'
+                                      : 'hover:bg-white/50'
                                   }`}
                                 >
                                   {opt.label}
@@ -1859,7 +1859,7 @@ function DaybookModule({
                             </div>
                           )}
 
-                          <div className="pt-2 border-t-2 border-black">
+                          <div className="pt-2 border-t border-white/40">
                             <input
                               type="text"
                               placeholder={`Filter ${col.label}...`}
@@ -1870,7 +1870,7 @@ function DaybookModule({
                                   [col.key]: { ...(prev[col.key] || { mode: 'ALL' }), text: e.target.value }
                                 }))
                               }
-                              className="w-full px-2 py-1  border-2 border-black text-xs"
+                              className="w-full px-2 py-1 rounded border border-white/[0.45] text-xs"
                             />
                           </div>
                         </div>
@@ -1878,101 +1878,101 @@ function DaybookModule({
                     </th>
                   );
                 })}
-                <th className="border-2 border-black bg-[#FFD43B] px-2 py-3.5 text-center text-[10px] font-bold text-black w-10">
+                <th className="border border-white/30 bg-indigo-500/75 px-2 py-3.5 text-center text-[10px] font-bold text-white w-10">
                   DEL
                 </th>
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-black">
+            <tbody className="divide-y divide-white/30">
               {/* Opening Balance Carry-Forward Row */}
-              <tr className="bg-[#93C5FD] font-semibold text-neutral-900">
-                <td className="border-2 border-black px-2.5 py-2 font-mono text-[11px]">OPENING</td>
-                <td className="border-2 border-black px-3 py-2 italic text-neutral-800">
+              <tr className="bg-indigo-400/25 font-semibold text-slate-700">
+                <td className="border border-white/[0.45] px-2.5 py-2 font-mono text-[11px]">OPENING</td>
+                <td className="border border-white/[0.45] px-3 py-2 italic text-slate-600">
                   Opening Cash in Hand Balance Brought Forward (Deira Showroom Vault)
                 </td>
-                <td className="border-2 border-black px-2 py-2 text-center font-mono text-neutral-600">B/F</td>
-                <td className="border-2 border-black px-2 py-2 text-center font-mono text-neutral-600">CASH</td>
-                <td className="border-2 border-black px-2.5 py-2 text-right font-mono text-neutral-600">-</td>
-                <td className="border-2 border-black px-2.5 py-2 text-right font-mono text-neutral-600">-</td>
-                <td className="border-2 border-black px-2.5 py-2 text-right font-mono text-neutral-600">-</td>
-                <td className="border-2 border-black px-2.5 py-2 text-right font-mono text-neutral-600">-</td>
-                <td className="border-2 border-black px-2.5 py-2 text-right font-mono text-neutral-600">-</td>
-                <td className="border-2 border-black px-2.5 py-2 text-right font-mono text-neutral-600">-</td>
-                <td className="border-2 border-black px-2.5 py-2 text-right font-mono font-bold text-black bg-[#93C5FD]">
+                <td className="border border-white/[0.45] px-2 py-2 text-center font-mono text-slate-600">B/F</td>
+                <td className="border border-white/[0.45] px-2 py-2 text-center font-mono text-slate-600">CASH</td>
+                <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono text-slate-600">-</td>
+                <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono text-slate-600">-</td>
+                <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono text-slate-600">-</td>
+                <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono text-slate-600">-</td>
+                <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono text-slate-600">-</td>
+                <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono text-slate-600">-</td>
+                <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono font-bold text-indigo-700 bg-blue-400/25">
                   {Number(appState.openingCashInHand).toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2.5 py-2 text-right font-mono text-neutral-600">-</td>
-                <td className="border-2 border-black px-2.5 py-2 text-right font-mono text-neutral-600">-</td>
-                <td className="border-2 border-black px-2.5 py-2 text-right font-mono text-neutral-600">-</td>
-                <td className="border-2 border-black px-2 py-2"></td>
+                <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono text-slate-600">-</td>
+                <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono text-slate-600">-</td>
+                <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono text-slate-600">-</td>
+                <td className="border border-white/[0.45] px-2 py-2"></td>
               </tr>
 
               {/* Chronological Daybook Data Rows */}
               {displayedRows.map((row, idx) => (
                 <tr
                   key={row.id}
-                  className={`${idx % 2 === 0 ? 'bg-white' : 'bg-[#FFF6D6]'} hover:bg-[#FFF3BF] transition-colors`}
+                  className={`${idx % 2 === 0 ? 'bg-white/25' : 'bg-white/5'} hover:bg-white/[0.35] transition-colors`}
                 >
-                  <td className="border-2 border-black px-2.5 py-2 font-mono text-[11px] text-neutral-900 whitespace-nowrap">
+                  <td className="border border-white/[0.45] px-2.5 py-2 font-mono text-[11px] text-slate-700 whitespace-nowrap">
                     {row.date}
                   </td>
-                  <td className="border-2 border-black px-3 py-2 text-black font-medium">
+                  <td className="border border-white/[0.45] px-3 py-2 text-slate-900 font-medium">
                     <div className="flex items-center justify-between gap-2">
                       <span>{row.particulars}</span>
                       {row.purity && row.purity !== 'NONE' && row.grossWeight > 0 && (
-                        <span className="shrink-0 text-[10px] font-mono font-bold px-1.5 py-0.5  bg-[#FFE066] text-black border-2 border-black">
+                        <span className="shrink-0 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-900 border border-amber-300/40">
                           {row.purity} • {row.grossWeight.toFixed(2)}g
                         </span>
                       )}
                     </div>
                   </td>
-                  <td className="border-2 border-black px-2 py-2 text-center font-mono font-semibold text-neutral-900">
+                  <td className="border border-white/[0.45] px-2 py-2 text-center font-mono font-semibold text-slate-700">
                     {row.ref}
                   </td>
-                  <td className="border-2 border-black px-2 py-2 text-center font-mono text-neutral-800">
+                  <td className="border border-white/[0.45] px-2 py-2 text-center font-mono text-slate-600">
                     {row.folio}
                   </td>
-                  <td className="border-2 border-black px-2.5 py-2 text-right font-mono tabular-nums text-black font-semibold">
+                  <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono tabular-nums text-blue-800 font-semibold">
                     {formatCellMoney(row.creditSale)}
                   </td>
-                  <td className="border-2 border-black px-2.5 py-2 text-right font-mono tabular-nums text-black font-semibold">
+                  <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono tabular-nums text-purple-800 font-semibold">
                     {formatCellMoney(row.creditPurchase)}
                   </td>
-                  <td className="border-2 border-black px-2.5 py-2 text-right font-mono tabular-nums text-black font-semibold">
+                  <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono tabular-nums text-amber-800 font-semibold">
                     {formatCellMoney(row.cashPurchase)}
                   </td>
-                  <td className="border-2 border-black px-2.5 py-2 text-right font-mono tabular-nums text-emerald-700 font-semibold">
+                  <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono tabular-nums text-emerald-700 font-semibold">
                     {formatCellMoney(row.cashSale)}
                   </td>
-                  <td className="border-2 border-black px-2.5 py-2 text-right font-mono tabular-nums text-black font-semibold">
+                  <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono tabular-nums text-teal-700 font-semibold">
                     {formatCellMoney(row.cashReceived)}
                   </td>
-                  <td className="border-2 border-black px-2.5 py-2 text-right font-mono tabular-nums text-rose-700 font-semibold">
+                  <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono tabular-nums text-rose-700 font-semibold">
                     {formatCellMoney(row.payment)}
                   </td>
-                  <td className="border-2 border-black px-2.5 py-2 text-right font-mono tabular-nums font-bold text-black bg-[#BFDBFE]">
+                  <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono tabular-nums font-bold text-slate-900 bg-blue-400/20">
                     {row.cashInHand.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </td>
-                  <td className="border-2 border-black px-2.5 py-2 text-right font-mono tabular-nums text-neutral-800">
+                  <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono tabular-nums text-slate-600">
                     {formatCellMoney(row.cost)}
                   </td>
                   <td
-                    className={`border-2 border-black px-2.5 py-2 text-right font-mono tabular-nums font-bold ${
-                      row.profit > 0 ? 'text-emerald-700' : row.profit < 0 ? 'text-rose-700' : 'text-neutral-600'
+                    className={`border border-white/[0.45] px-2.5 py-2 text-right font-mono tabular-nums font-bold ${
+                      row.profit > 0 ? 'text-emerald-700' : row.profit < 0 ? 'text-rose-700' : 'text-slate-600'
                     }`}
                   >
                     {formatCellMoney(row.profit)}
                   </td>
-                  <td className="border-2 border-black px-2.5 py-2 text-right font-mono tabular-nums text-rose-700">
+                  <td className="border border-white/[0.45] px-2.5 py-2 text-right font-mono tabular-nums text-rose-700">
                     {formatCellMoney(row.expenses)}
                   </td>
-                  <td className="border-2 border-black px-1.5 py-2 text-center">
+                  <td className="border border-white/[0.45] px-1.5 py-2 text-center">
                     <button
                       type="button"
                       onClick={() => deleteDaybookEntry(row.id)}
                       title="Delete Daybook Row"
-                      className="text-neutral-600 hover:text-[#E11D48] p-1 "
+                      className="text-slate-600 hover:text-rose-600 p-1 rounded"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -1983,41 +1983,41 @@ function DaybookModule({
 
             {/* Excel Column Totals Footer Row */}
             <tfoot>
-              <tr className="bg-[#FFE066] font-extrabold text-black border-t-2 border-black">
-                <td colSpan={4} className="border-2 border-black px-3 py-3 text-right uppercase tracking-wider text-[11px]">
+              <tr className="bg-white/40 font-extrabold text-slate-900 border-t-2 border-white/60">
+                <td colSpan={4} className="border border-white/40 px-3 py-3 text-right uppercase tracking-wider text-[11px]">
                   TOTALS (AED)
                 </td>
-                <td className="border-2 border-black px-2.5 py-3 text-right font-mono tabular-nums text-black">
+                <td className="border border-white/40 px-2.5 py-3 text-right font-mono tabular-nums text-blue-900">
                   {daybookTotals.creditSale.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2.5 py-3 text-right font-mono tabular-nums text-black">
+                <td className="border border-white/40 px-2.5 py-3 text-right font-mono tabular-nums text-purple-900">
                   {daybookTotals.creditPurchase.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2.5 py-3 text-right font-mono tabular-nums text-black">
+                <td className="border border-white/40 px-2.5 py-3 text-right font-mono tabular-nums text-amber-900">
                   {daybookTotals.cashPurchase.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2.5 py-3 text-right font-mono tabular-nums text-black">
+                <td className="border border-white/40 px-2.5 py-3 text-right font-mono tabular-nums text-emerald-900">
                   {daybookTotals.cashSale.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2.5 py-3 text-right font-mono tabular-nums text-black">
+                <td className="border border-white/40 px-2.5 py-3 text-right font-mono tabular-nums text-teal-900">
                   {daybookTotals.cashReceived.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2.5 py-3 text-right font-mono tabular-nums text-black">
+                <td className="border border-white/40 px-2.5 py-3 text-right font-mono tabular-nums text-rose-900">
                   {daybookTotals.payment.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2.5 py-3 text-right font-mono tabular-nums bg-[#FFD43B] text-black">
+                <td className="border border-white/40 px-2.5 py-3 text-right font-mono tabular-nums bg-indigo-300/40 text-slate-900">
                   {daybookTotals.cashInHand.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2.5 py-3 text-right font-mono tabular-nums">
+                <td className="border border-white/40 px-2.5 py-3 text-right font-mono tabular-nums">
                   {daybookTotals.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2.5 py-3 text-right font-mono tabular-nums text-black">
+                <td className="border border-white/40 px-2.5 py-3 text-right font-mono tabular-nums text-emerald-900">
                   {daybookTotals.profit.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2.5 py-3 text-right font-mono tabular-nums text-black">
+                <td className="border border-white/40 px-2.5 py-3 text-right font-mono tabular-nums text-rose-900">
                   {daybookTotals.expenses.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="border-2 border-black px-2 py-3"></td>
+                <td className="border border-white/40 px-2 py-3"></td>
               </tr>
             </tfoot>
           </table>
@@ -2133,16 +2133,16 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-black">Dual-Unit Party Ledgers (Money & Gold)</h2>
-          <p className="text-sm text-neutral-700 mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Dual-Unit Party Ledgers (Money & Gold)</h2>
+          <p className="text-sm text-slate-600 mt-0.5">
             Simultaneous tracking of AED Receivable/Payable and 24K Fine Gold Receivable/Payable synced with the Daybook Register.
           </p>
         </div>
         <button
           onClick={() => setAddPartyOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5  bg-black hover:bg-neutral-800 text-white text-sm font-semibold shadow-brutal"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/80 hover:bg-white/[0.15] text-white text-sm font-semibold shadow-[0_6px_22px_rgba(31,38,135,0.12)]"
         >
-          <Plus className="w-4 h-4 text-[#FFD43B]" />
+          <Plus className="w-4 h-4 text-amber-400" />
           Add Counterparty Ledger
         </button>
       </div>
@@ -2154,10 +2154,10 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
             <button
               key={t}
               onClick={() => setTypeFilter(t)}
-              className={`px-3.5 py-1.5  text-xs font-semibold transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 typeFilter === t
-                  ? 'bg-[#FFD43B] text-black shadow-brutal'
-                  : 'bg-white text-neutral-800 border-2 border-black hover:bg-[#FFF3BF]'
+                  ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-[0_8px_32px_rgba(31,38,135,0.12)]'
+                  : 'bg-white/60 text-slate-700 border border-white/70 hover:bg-white/[0.85]'
               }`}
             >
               {t}
@@ -2171,63 +2171,63 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
         {filteredParties.map((party) => {
           const moneyStatus =
             party.moneyBalance > 0
-              ? { label: 'Receivable', color: 'text-emerald-700 bg-[#86EFAC] border-black' }
+              ? { label: 'Receivable', color: 'text-emerald-700 bg-emerald-400/20 border-emerald-400/[0.35]' }
               : party.moneyBalance < 0
-              ? { label: 'Payable', color: 'text-rose-700 bg-[#FDA4AF] border-black' }
-              : { label: 'Settled', color: 'text-neutral-700 bg-[#EFEFE8] border-black' };
+              ? { label: 'Payable', color: 'text-rose-700 bg-rose-400/20 border-rose-400/[0.35]' }
+              : { label: 'Settled', color: 'text-slate-600 bg-white/40 border-white/[0.55]' };
 
           const goldStatus =
             party.goldBalance > 0
-              ? { label: 'Gold Receivable', color: 'text-emerald-700 bg-[#86EFAC] border-black' }
+              ? { label: 'Gold Receivable', color: 'text-emerald-700 bg-emerald-400/20 border-emerald-400/[0.35]' }
               : party.goldBalance < 0
-              ? { label: 'Gold Payable', color: 'text-rose-700 bg-[#FDA4AF] border-black' }
-              : { label: 'Zero Metal', color: 'text-neutral-700 bg-[#EFEFE8] border-black' };
+              ? { label: 'Gold Payable', color: 'text-rose-700 bg-rose-400/20 border-rose-400/[0.35]' }
+              : { label: 'Zero Metal', color: 'text-slate-600 bg-white/40 border-white/[0.55]' };
 
           return (
             <div
               key={party.id}
-              className="bg-white  border-2 border-black shadow-brutal hover:border-black transition-all flex flex-col justify-between overflow-hidden"
+              className="bg-white/[0.55] backdrop-blur-xl rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] hover:border-white/90 transition-all flex flex-col justify-between overflow-hidden"
             >
               <div className="p-5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[11px] font-mono text-neutral-600">{party.id}</span>
-                    <h3 className="font-bold text-base text-black mt-0.5">{party.name}</h3>
-                    <p className="text-xs text-neutral-700 mt-0.5">{party.phone}</p>
+                    <span className="text-[11px] font-mono text-slate-600">{party.id}</span>
+                    <h3 className="font-bold text-base text-slate-900 mt-0.5">{party.name}</h3>
+                    <p className="text-xs text-slate-600 mt-0.5">{party.phone}</p>
                   </div>
-                  <span className="text-[11px] font-semibold px-2.5 py-1  bg-[#EFEFE8] text-neutral-900">
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white/40 text-slate-700">
                     {party.type}
                   </span>
                 </div>
 
                 {party.notes && (
-                  <p className="text-xs text-neutral-700 mt-3 bg-[#FFF6D6] p-2.5  border-2 border-black">
+                  <p className="text-xs text-slate-600 mt-3 bg-white/25 p-2.5 rounded-lg border border-white/40">
                     {party.notes}
                   </p>
                 )}
 
                 {/* Dual-Unit Balances */}
-                <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t-2 border-black">
-                  <div className="p-3  bg-[#FFF6D6] border-2 border-black">
+                <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/40">
+                  <div className="p-3 rounded-xl bg-white/20 border border-white/50">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-bold uppercase text-neutral-600">Money Ledger</span>
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5  border-2 border-black ${moneyStatus.color}`}>
+                      <span className="text-[10px] font-bold uppercase text-slate-600">Money Ledger</span>
+                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${moneyStatus.color}`}>
                         {moneyStatus.label}
                       </span>
                     </div>
-                    <div className="font-mono font-bold text-sm tabular-nums text-black">
+                    <div className="font-mono font-bold text-sm tabular-nums text-slate-900">
                       {fmtAED(Math.abs(party.moneyBalance))}
                     </div>
                   </div>
 
-                  <div className="p-3  bg-[#FFE066] border-2 border-black">
+                  <div className="p-3 rounded-xl bg-amber-400/20 border border-amber-400/25">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-bold uppercase text-black/70">Metal Ledger</span>
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5  border-2 border-black ${goldStatus.color}`}>
+                      <span className="text-[10px] font-bold uppercase text-amber-800/70">Metal Ledger</span>
+                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${goldStatus.color}`}>
                         {goldStatus.label}
                       </span>
                     </div>
-                    <div className="font-mono font-bold text-sm tabular-nums text-black">
+                    <div className="font-mono font-bold text-sm tabular-nums text-amber-900">
                       {fmtGrams(Math.abs(party.goldBalance))}
                     </div>
                   </div>
@@ -2236,7 +2236,7 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
 
               <button
                 onClick={() => setSelectedPartyId(party.id)}
-                className="w-full py-3 px-5 bg-[#FFF6D6] hover:bg-black hover:text-[#FFD43B] border-t-2 border-black text-xs font-semibold text-neutral-900 flex items-center justify-between transition-colors"
+                className="w-full py-3 px-5 bg-white/25 hover:bg-white/50 hover:text-indigo-700 border-t border-white/[0.55] text-xs font-semibold text-slate-700 flex items-center justify-between transition-colors"
               >
                 <span>Open Statement & Post Settlement</span>
                 <ChevronRight className="w-4 h-4" />
@@ -2248,33 +2248,33 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
 
       {/* Add Counterparty Modal */}
       {addPartyOpen && (
-        <div className="fixed inset-0 z-50 bg-black/55  flex items-center justify-center p-4">
-          <div className="bg-white  max-w-md w-full p-6 shadow-brutal-xl border-2 border-black">
+        <div className="fixed inset-0 z-50 bg-slate-900/[0.35] backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-white/[0.72] backdrop-blur-2xl rounded-2xl max-w-md w-full p-6 shadow-[0_20px_60px_rgba(31,38,135,0.22)] border border-white/[0.55]">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-lg text-black">New Dual-Unit Party Ledger</h3>
-              <button onClick={() => setAddPartyOpen(false)} className="text-neutral-600 hover:text-black">
+              <h3 className="font-bold text-lg text-slate-900">New Dual-Unit Party Ledger</h3>
+              <button onClick={() => setAddPartyOpen(false)} className="text-slate-600 hover:text-slate-700">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleAddParty} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-neutral-800 mb-1">Party / Company Name</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Party / Company Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g., Al Qasimi Jewellery Trading"
                   value={newParty.name}
                   onChange={(e) => setNewParty({ ...newParty, name: e.target.value })}
-                  className="w-full px-3 py-2  border-2 border-black text-sm"
+                  className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Ledger Category</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Ledger Category</label>
                   <select
                     value={newParty.type}
                     onChange={(e) => setNewParty({ ...newParty, type: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm bg-white/[0.55] backdrop-blur-xl"
                   >
                     <option>Retail/VIP Customer</option>
                     <option>Bullion Supplier</option>
@@ -2284,47 +2284,47 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Phone Number</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Phone Number</label>
                   <input
                     type="text"
                     placeholder="+971 50 ..."
                     value={newParty.phone}
                     onChange={(e) => setNewParty({ ...newParty, phone: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-neutral-800 mb-1">UAE TRN (Optional)</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">UAE TRN (Optional)</label>
                 <input
                   type="text"
                   placeholder="15-digit Tax Registration Number"
                   value={newParty.trn}
                   onChange={(e) => setNewParty({ ...newParty, trn: e.target.value })}
-                  className="w-full px-3 py-2  border-2 border-black text-sm font-mono"
+                  className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-neutral-800 mb-1">Notes</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Notes</label>
                 <input
                   type="text"
                   placeholder="Credit terms, gold purity preferences..."
                   value={newParty.notes}
                   onChange={(e) => setNewParty({ ...newParty, notes: e.target.value })}
-                  className="w-full px-3 py-2  border-2 border-black text-sm"
+                  className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-3">
                 <button
                   type="button"
                   onClick={() => setAddPartyOpen(false)}
-                  className="px-4 py-2  text-sm text-neutral-800 hover:bg-[#E8E8DF]"
+                  className="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-white/50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2  text-sm font-semibold bg-[#FFD43B] text-black hover:bg-[#FFC300]"
+                  className="px-5 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-400 to-orange-500 text-white hover:from-amber-300 hover:to-orange-400"
                 >
                   Create Ledger
                 </button>
@@ -2336,23 +2336,23 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
 
       {/* Statement of Account & Quick Settlement Drawer/Modal */}
       {selectedParty && (
-        <div className="fixed inset-0 z-50 bg-black/55  flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white  max-w-4xl w-full shadow-brutal-xl border-2 border-black my-8 overflow-hidden">
-            <div className="bg-black text-white px-6 py-4 flex items-center justify-between border-b-2 border-black">
+        <div className="fixed inset-0 z-50 bg-slate-900/[0.35] backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white/[0.72] backdrop-blur-2xl rounded-2xl max-w-4xl w-full shadow-[0_20px_60px_rgba(31,38,135,0.22)] border border-white/[0.55] my-8 overflow-hidden">
+            <div className="bg-slate-900/60 backdrop-blur-2xl text-white px-6 py-4 flex items-center justify-between border-b border-white/10">
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold text-lg">{selectedParty.name}</h3>
-                  <span className="text-xs font-bold px-2 py-0.5 bg-[#FFD43B] text-black border-2 border-black">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-white/[0.15] border border-white/20 text-amber-200">
                     {selectedParty.type}
                   </span>
                 </div>
-                <p className="text-xs text-neutral-300 mt-0.5">
+                <p className="text-xs text-slate-300 mt-0.5">
                   Statement of Account • {selectedParty.phone} {selectedParty.trn ? `• TRN: ${selectedParty.trn}` : ''}
                 </p>
               </div>
               <button
                 onClick={() => setSelectedPartyId(null)}
-                className="p-1.5 bg-[#FFD43B] text-black border-2 border-black shadow-brutal-sm hover:bg-white"
+                className="p-1.5 rounded-lg bg-white/10 border border-white/[0.15] text-slate-200 hover:bg-white/20 hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2361,9 +2361,9 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
             <div className="p-6 space-y-6">
               {/* Current Dual Balances Summary */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4  bg-[#FFF6D6] border-2 border-black flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-white/25 border border-white/[0.55] flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-semibold uppercase text-neutral-700">Net Money Balance (AED)</span>
+                    <span className="text-xs font-semibold uppercase text-slate-600">Net Money Balance (AED)</span>
                     <div
                       className={`text-xl font-bold font-mono mt-1 ${
                         selectedParty.moneyBalance >= 0 ? 'text-emerald-700' : 'text-rose-700'
@@ -2374,12 +2374,12 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
                         : `${fmtAED(Math.abs(selectedParty.moneyBalance))} Payable`}
                     </div>
                   </div>
-                  <Coins className="w-7 h-7 text-neutral-600" />
+                  <Coins className="w-7 h-7 text-slate-600" />
                 </div>
 
-                <div className="p-4  bg-[#FFE066] border-2 border-black flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-400/30 flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-semibold uppercase text-black">Net Fine Gold Balance (24K)</span>
+                    <span className="text-xs font-semibold uppercase text-amber-800">Net Fine Gold Balance (24K)</span>
                     <div
                       className={`text-xl font-bold font-mono mt-1 ${
                         selectedParty.goldBalance >= 0 ? 'text-emerald-700' : 'text-rose-700'
@@ -2390,25 +2390,25 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
                         : `${fmtGrams(Math.abs(selectedParty.goldBalance))} Payable`}
                     </div>
                   </div>
-                  <Scale className="w-7 h-7 text-black" />
+                  <Scale className="w-7 h-7 text-amber-600" />
                 </div>
               </div>
 
               {/* Quick Metal / Cash Settlement Poster */}
               <form
                 onSubmit={handleQuickSettlement}
-                className="bg-[#FFF6D6] p-4  border-2 border-black space-y-3"
+                className="bg-white/25 p-4 rounded-xl border border-white/[0.55] space-y-3"
               >
-                <div className="text-xs font-bold uppercase tracking-wider text-neutral-900">
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-700">
                   Post Direct Cash or Metal Settlement (Auto-Posts to Daybook Register)
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-neutral-700 mb-1">Settlement Type</label>
+                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">Settlement Type</label>
                     <select
                       value={settleMode}
                       onChange={(e) => setSettleMode(e.target.value)}
-                      className="w-full p-2  border-2 border-black bg-white text-xs font-semibold"
+                      className="w-full p-2 rounded-lg border border-white/[0.45] bg-white/[0.55] backdrop-blur-xl text-xs font-semibold"
                     >
                       <option value="MONEY_RECEIPT">Cash Received (AED)</option>
                       <option value="MONEY_PAYMENT">Payment Made (AED)</option>
@@ -2419,7 +2419,7 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
 
                   {settleMode === 'MONEY_RECEIPT' || settleMode === 'MONEY_PAYMENT' ? (
                     <div>
-                      <label className="block text-[11px] font-semibold text-neutral-700 mb-1">Amount (AED)</label>
+                      <label className="block text-[11px] font-semibold text-slate-600 mb-1">Amount (AED)</label>
                       <input
                         type="number"
                         step="0.01"
@@ -2428,17 +2428,17 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
                         placeholder="0.00"
                         value={settleAmountAED}
                         onChange={(e) => setSettleAmountAED(e.target.value)}
-                        className="w-full p-2  border-2 border-black text-xs font-mono text-right"
+                        className="w-full p-2 rounded-lg border border-white/[0.45] text-xs font-mono text-right"
                       />
                     </div>
                   ) : (
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <label className="block text-[11px] font-semibold text-neutral-700 mb-1">Purity</label>
+                        <label className="block text-[11px] font-semibold text-slate-600 mb-1">Purity</label>
                         <select
                           value={settlePurity}
                           onChange={(e) => setSettlePurity(e.target.value)}
-                          className="w-full p-2  border-2 border-black bg-white text-xs font-mono"
+                          className="w-full p-2 rounded-lg border border-white/[0.45] bg-white/[0.55] backdrop-blur-xl text-xs font-mono"
                         >
                           <option value="24K">24K</option>
                           <option value="22K">22K</option>
@@ -2446,7 +2446,7 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-neutral-700 mb-1">Gross (g)</label>
+                        <label className="block text-[11px] font-semibold text-slate-600 mb-1">Gross (g)</label>
                         <input
                           type="number"
                           step="0.001"
@@ -2455,7 +2455,7 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
                           placeholder="0.000"
                           value={settleGrossGrams}
                           onChange={(e) => setSettleGrossGrams(e.target.value)}
-                          className="w-full p-2  border-2 border-black text-xs font-mono text-right"
+                          className="w-full p-2 rounded-lg border border-white/[0.45] text-xs font-mono text-right"
                         />
                       </div>
                     </div>
@@ -2464,7 +2464,7 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
                   <div className="flex items-end">
                     <button
                       type="submit"
-                      className="w-full py-2 px-4  bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-brutal-sm"
+                      className="w-full py-2 px-4 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white text-xs font-semibold shadow-[0_2px_10px_rgba(31,38,135,0.10)]"
                     >
                       Post to Daybook & Ledger
                     </button>
@@ -2474,13 +2474,13 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
 
               {/* Statement Table */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 mb-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
                   Linked Daybook Register Entries ({partyStatement.length})
                 </h4>
-                <div className="border-2 border-black  overflow-x-auto max-h-64">
+                <div className="border border-white/[0.55] rounded-xl overflow-x-auto max-h-64">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="bg-[#FFD43B] text-black uppercase">
+                      <tr className="bg-indigo-500/75 text-white uppercase">
                         <th className="py-2 px-3">Date</th>
                         <th className="py-2 px-3">Ref</th>
                         <th className="py-2 px-3">Particulars</th>
@@ -2489,20 +2489,20 @@ function LedgersModule({ appState, setAppState, rates, enrichedDaybookRows, addD
                         <th className="py-2 px-3 text-right">Cash Rec / Pay</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-black">
+                    <tbody className="divide-y divide-white/30">
                       {partyStatement.length === 0 ? (
                         <tr>
-                          <td colSpan={6} className="py-6 text-center text-neutral-600">
+                          <td colSpan={6} className="py-6 text-center text-slate-600">
                             No daybook register transactions linked to this party yet.
                           </td>
                         </tr>
                       ) : (
                         partyStatement.map((row) => (
-                          <tr key={row.id} className="hover:bg-[#FFF3BF]">
-                            <td className="py-2 px-3 font-mono text-neutral-800">{row.date}</td>
-                            <td className="py-2 px-3 font-mono font-semibold text-black">{row.ref}</td>
+                          <tr key={row.id} className="hover:bg-white/40">
+                            <td className="py-2 px-3 font-mono text-slate-600">{row.date}</td>
+                            <td className="py-2 px-3 font-mono font-semibold text-slate-800">{row.ref}</td>
                             <td className="py-2 px-3">{row.particulars}</td>
-                            <td className="py-2 px-3 text-right font-mono text-black font-semibold">
+                            <td className="py-2 px-3 text-right font-mono text-amber-700 font-semibold">
                               {row.fineWeight > 0 ? row.fineWeight.toFixed(3) : '—'}
                             </td>
                             <td className="py-2 px-3 text-right font-mono">
@@ -2625,16 +2625,16 @@ function JewelleryStockModule({ appState, setAppState, rates, addDaybookEntry, s
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-black">Stock Jewellery (Tag-Level Inventory)</h2>
-          <p className="text-sm text-neutral-700 mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Stock Jewellery (Tag-Level Inventory)</h2>
+          <p className="text-sm text-slate-600 mt-0.5">
             Live tag valuation dynamically pegged to 24K spot ({fmtAED(rates['24K'])}/g), net metal weight, making charges, and stone value.
           </p>
         </div>
         <button
           onClick={() => setAddModalOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5  bg-black hover:bg-neutral-800 text-white text-sm font-semibold shadow-brutal"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/80 hover:bg-white/[0.15] text-white text-sm font-semibold shadow-[0_6px_22px_rgba(31,38,135,0.12)]"
         >
-          <Plus className="w-4 h-4 text-[#FFD43B]" />
+          <Plus className="w-4 h-4 text-amber-400" />
           Add Jewellery Tag
         </button>
       </div>
@@ -2645,10 +2645,10 @@ function JewelleryStockModule({ appState, setAppState, rates, addDaybookEntry, s
           <button
             key={cat}
             onClick={() => setCategoryFilter(cat)}
-            className={`px-3.5 py-1.5  text-xs font-semibold transition-all ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
               categoryFilter === cat
-                ? 'bg-[#FFD43B] text-black'
-                : 'bg-white text-neutral-800 border-2 border-black hover:bg-[#FFF3BF]'
+                ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-white'
+                : 'bg-white/60 text-slate-700 border border-white/70 hover:bg-white/[0.85]'
             }`}
           >
             {cat}
@@ -2657,11 +2657,11 @@ function JewelleryStockModule({ appState, setAppState, rates, addDaybookEntry, s
       </div>
 
       {/* Inventory Table */}
-      <div className="bg-white  border-2 border-black shadow-brutal overflow-hidden">
+      <div className="bg-white/[0.55] backdrop-blur-xl rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#FFF6D6] text-neutral-700 uppercase tracking-wider border-b-2 border-black">
+              <tr className="bg-white/25 text-slate-600 uppercase tracking-wider border-b border-white/[0.55]">
                 <th className="py-3.5 px-4">Tag SKU</th>
                 <th className="py-3.5 px-4">Item Description</th>
                 <th className="py-3.5 px-3">Karat</th>
@@ -2675,43 +2675,43 @@ function JewelleryStockModule({ appState, setAppState, rates, addDaybookEntry, s
                 <th className="py-3.5 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black">
+            <tbody className="divide-y divide-white/30">
               {filteredStock.map((item) => {
                 const { netWt, fineWt, totalValuation } = computeTagMetrics(item);
                 return (
-                  <tr key={item.id} className="hover:bg-[#FFF3BF]">
-                    <td className="py-3.5 px-4 font-mono font-bold text-black">{item.id}</td>
+                  <tr key={item.id} className="hover:bg-white/30">
+                    <td className="py-3.5 px-4 font-mono font-bold text-slate-800">{item.id}</td>
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-black">{item.name}</div>
-                      <div className="text-[11px] text-neutral-600">{item.category}</div>
+                      <div className="font-semibold text-slate-900">{item.name}</div>
+                      <div className="text-[11px] text-slate-600">{item.category}</div>
                     </td>
                     <td className="py-3.5 px-3">
-                      <span className="px-2 py-0.5  bg-[#FFE066] text-black font-mono font-bold border-2 border-black">
+                      <span className="px-2 py-0.5 rounded bg-amber-400/20 text-amber-800 font-mono font-bold border border-amber-400/30">
                         {item.karat}
                       </span>
                     </td>
                     <td className="py-3.5 px-3 text-right font-mono tabular-nums">{item.grossWeight.toFixed(3)}</td>
-                    <td className="py-3.5 px-3 text-right font-mono tabular-nums text-neutral-600">
+                    <td className="py-3.5 px-3 text-right font-mono tabular-nums text-slate-600">
                       {item.stoneWeight.toFixed(3)}
                     </td>
                     <td className="py-3.5 px-3 text-right font-mono tabular-nums font-semibold">{netWt.toFixed(3)}</td>
-                    <td className="py-3.5 px-3 text-right font-mono tabular-nums text-black font-semibold">
+                    <td className="py-3.5 px-3 text-right font-mono tabular-nums text-amber-700 font-semibold">
                       {fineWt.toFixed(3)}
                     </td>
-                    <td className="py-3.5 px-3 text-right font-mono tabular-nums text-neutral-800">
+                    <td className="py-3.5 px-3 text-right font-mono tabular-nums text-slate-600">
                       AED {item.makingChargePerGram}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-bold text-black">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-bold text-slate-900">
                       {fmtAED(totalValuation)}
                     </td>
                     <td className="py-3.5 px-3">
                       <span
                         className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                           item.status === 'In Stock'
-                            ? 'bg-[#86EFAC] text-emerald-700'
+                            ? 'bg-emerald-400/20 text-emerald-700'
                             : item.status === 'Reserved'
-                            ? 'bg-[#FFE066] text-black'
-                            : 'bg-[#DCDCD0] text-neutral-800'
+                            ? 'bg-amber-400/20 text-amber-700'
+                            : 'bg-white/50 text-slate-600'
                         }`}
                       >
                         {item.status}
@@ -2721,12 +2721,12 @@ function JewelleryStockModule({ appState, setAppState, rates, addDaybookEntry, s
                       {item.status !== 'Sold' ? (
                         <button
                           onClick={() => handleQuickSellToDaybook(item)}
-                          className="px-3 py-1.5 bg-black hover:bg-[#FFD43B] hover:text-black text-white text-[11px] font-bold transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-slate-900/80 hover:bg-amber-600 text-white text-[11px] font-semibold transition-colors"
                         >
                           Quick Sell → Daybook
                         </button>
                       ) : (
-                        <span className="text-[11px] text-neutral-600 font-medium">Posted</span>
+                        <span className="text-[11px] text-slate-600 font-medium">Posted</span>
                       )}
                     </td>
                   </tr>
@@ -2739,33 +2739,33 @@ function JewelleryStockModule({ appState, setAppState, rates, addDaybookEntry, s
 
       {/* Add Jewellery Tag Modal */}
       {addModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/55  flex items-center justify-center p-4">
-          <div className="bg-white  max-w-lg w-full p-6 shadow-brutal-xl border-2 border-black">
+        <div className="fixed inset-0 z-50 bg-slate-900/[0.35] backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-white/[0.72] backdrop-blur-2xl rounded-2xl max-w-lg w-full p-6 shadow-[0_20px_60px_rgba(31,38,135,0.22)] border border-white/[0.55]">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-lg text-black">Register New Jewellery Tag</h3>
-              <button onClick={() => setAddModalOpen(false)} className="text-neutral-600 hover:text-black">
+              <h3 className="font-bold text-lg text-slate-900">Register New Jewellery Tag</h3>
+              <button onClick={() => setAddModalOpen(false)} className="text-slate-600 hover:text-slate-700">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleAddJewellery} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-neutral-800 mb-1">Piece Title / Design Name</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Piece Title / Design Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g., 22K Royal Majlis Filigree Necklace"
                   value={newItem.name}
                   onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
-                  className="w-full px-3 py-2  border-2 border-black text-sm"
+                  className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Category</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Category</label>
                   <select
                     value={newItem.category}
                     onChange={(e) => setNewItem({ ...newItem, category: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm bg-white/[0.55] backdrop-blur-xl"
                   >
                     <option>Rings</option>
                     <option>Necklaces</option>
@@ -2775,11 +2775,11 @@ function JewelleryStockModule({ appState, setAppState, rates, addDaybookEntry, s
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Gold Purity (Karat)</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Gold Purity (Karat)</label>
                   <select
                     value={newItem.karat}
                     onChange={(e) => setNewItem({ ...newItem, karat: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm bg-white font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm bg-white/[0.55] backdrop-blur-xl font-mono"
                   >
                     <option value="22K">22K (916)</option>
                     <option value="18K">18K (750)</option>
@@ -2788,7 +2788,7 @@ function JewelleryStockModule({ appState, setAppState, rates, addDaybookEntry, s
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Gross Weight (g)</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Gross Weight (g)</label>
                   <input
                     type="number"
                     step="0.001"
@@ -2796,42 +2796,42 @@ function JewelleryStockModule({ appState, setAppState, rates, addDaybookEntry, s
                     required
                     value={newItem.grossWeight}
                     onChange={(e) => setNewItem({ ...newItem, grossWeight: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Stone Weight (g)</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Stone Weight (g)</label>
                   <input
                     type="number"
                     step="0.001"
                     min="0"
                     value={newItem.stoneWeight}
                     onChange={(e) => setNewItem({ ...newItem, stoneWeight: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Making Charge (AED / g)</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Making Charge (AED / g)</label>
                   <input
                     type="number"
                     step="1"
                     min="0"
                     value={newItem.makingChargePerGram}
                     onChange={(e) => setNewItem({ ...newItem, makingChargePerGram: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Diamond/Gem Value (AED)</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Diamond/Gem Value (AED)</label>
                   <input
                     type="number"
                     step="10"
                     min="0"
                     value={newItem.stoneValue}
                     onChange={(e) => setNewItem({ ...newItem, stoneValue: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono"
                   />
                 </div>
               </div>
@@ -2839,13 +2839,13 @@ function JewelleryStockModule({ appState, setAppState, rates, addDaybookEntry, s
                 <button
                   type="button"
                   onClick={() => setAddModalOpen(false)}
-                  className="px-4 py-2  text-sm text-neutral-800 hover:bg-[#E8E8DF]"
+                  className="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-white/50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2  text-sm font-semibold bg-[#FFD43B] text-black hover:bg-[#FFC300]"
+                  className="px-5 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-400 to-orange-500 text-white hover:from-amber-300 hover:to-orange-400"
                 >
                   Save to Vault
                 </button>
@@ -2933,16 +2933,16 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-black">Stock Diamond (Certified Solitaires & Parcels)</h2>
-          <p className="text-sm text-neutral-700 mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Stock Diamond (Certified Solitaires & Parcels)</h2>
+          <p className="text-sm text-slate-600 mt-0.5">
             GIA/IGI dossier tracking, 4Cs grading specs, carat valuation, and workshop production allocation.
           </p>
         </div>
         <button
           onClick={() => setAddModalOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5  bg-black hover:bg-neutral-800 text-white text-sm font-semibold shadow-brutal"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/80 hover:bg-white/[0.15] text-white text-sm font-semibold shadow-[0_6px_22px_rgba(31,38,135,0.12)]"
         >
-          <Plus className="w-4 h-4 text-[#FFD43B]" />
+          <Plus className="w-4 h-4 text-amber-400" />
           Add Diamond Lot / Cert
         </button>
       </div>
@@ -2953,10 +2953,10 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
           <button
             key={sh}
             onClick={() => setShapeFilter(sh)}
-            className={`px-3.5 py-1.5  text-xs font-semibold transition-all ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
               shapeFilter === sh
-                ? 'bg-[#38BDF8] text-black'
-                : 'bg-white text-neutral-800 border-2 border-black hover:bg-[#FFF3BF]'
+                ? 'bg-gradient-to-r from-sky-400 to-cyan-500 text-white'
+                : 'bg-white/60 text-slate-700 border border-white/70 hover:bg-white/[0.85]'
             }`}
           >
             {sh}
@@ -2965,11 +2965,11 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
       </div>
 
       {/* Diamonds Table */}
-      <div className="bg-white  border-2 border-black shadow-brutal overflow-hidden">
+      <div className="bg-white/[0.55] backdrop-blur-xl rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#FFF6D6] text-neutral-700 uppercase tracking-wider border-b-2 border-black">
+              <tr className="bg-white/25 text-slate-600 uppercase tracking-wider border-b border-white/[0.55]">
                 <th className="py-3.5 px-4">Lab / Cert #</th>
                 <th className="py-3.5 px-4">Shape</th>
                 <th className="py-3.5 px-3 text-right">Carats (ct)</th>
@@ -2982,36 +2982,36 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
                 <th className="py-3.5 px-4 text-right">Status / Allocation</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black">
+            <tbody className="divide-y divide-white/30">
               {filteredDiamonds.map((d) => {
                 const totalVal = d.carats * d.costPerCarat;
                 return (
-                  <tr key={d.id} className="hover:bg-[#FFF3BF]">
+                  <tr key={d.id} className="hover:bg-white/30">
                     <td className="py-3.5 px-4">
-                      <span className="inline-block px-1.5 py-0.5  bg-[#7DD3FC] text-black font-bold text-[10px] mr-1.5 border-2 border-black">
+                      <span className="inline-block px-1.5 py-0.5 rounded bg-sky-400/20 text-sky-800 font-bold text-[10px] mr-1.5 border border-sky-400/[0.35]">
                         {d.certLab}
                       </span>
-                      <span className="font-mono font-semibold text-black">{d.certNumber}</span>
+                      <span className="font-mono font-semibold text-slate-800">{d.certNumber}</span>
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-black">{d.shape}</td>
+                    <td className="py-3.5 px-4 font-semibold text-slate-900">{d.shape}</td>
                     <td className="py-3.5 px-3 text-right font-mono font-bold tabular-nums">{d.carats.toFixed(2)} ct</td>
                     <td className="py-3.5 px-3 font-mono font-semibold">{d.color}</td>
                     <td className="py-3.5 px-3 font-mono font-semibold">{d.clarity}</td>
-                    <td className="py-3.5 px-3 text-neutral-800">{d.cut}</td>
-                    <td className="py-3.5 px-3 text-right font-mono tabular-nums text-neutral-800">
+                    <td className="py-3.5 px-3 text-slate-600">{d.cut}</td>
+                    <td className="py-3.5 px-3 text-right font-mono tabular-nums text-slate-600">
                       {fmtAED(d.costPerCarat)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-bold text-black">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-bold text-slate-900">
                       {fmtAED(totalVal)}
                     </td>
-                    <td className="py-3.5 px-3 text-neutral-700">{d.vaultLocation}</td>
+                    <td className="py-3.5 px-3 text-slate-600">{d.vaultLocation}</td>
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => toggleAllocate(d.id)}
-                        className={`px-2.5 py-1  text-[11px] font-semibold border-2 border-black transition-colors ${
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                           d.status === 'Available'
-                            ? 'bg-[#86EFAC] text-emerald-700 border-black hover:bg-[#4ADE80]'
-                            : 'bg-[#FFE066] text-black border-black hover:bg-[#FFC300]'
+                            ? 'bg-emerald-400/20 text-emerald-700 border-emerald-400/[0.35] hover:bg-emerald-300/30'
+                            : 'bg-amber-400/20 text-amber-800 border-amber-400/30 hover:bg-amber-300/30'
                         }`}
                       >
                         {d.status}
@@ -3027,22 +3027,22 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
 
       {/* Add Diamond Modal */}
       {addModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/55  flex items-center justify-center p-4">
-          <div className="bg-white  max-w-lg w-full p-6 shadow-brutal-xl border-2 border-black">
+        <div className="fixed inset-0 z-50 bg-slate-900/[0.35] backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-white/[0.72] backdrop-blur-2xl rounded-2xl max-w-lg w-full p-6 shadow-[0_20px_60px_rgba(31,38,135,0.22)] border border-white/[0.55]">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-lg text-black">Add Diamond Solitaire / Parcel</h3>
-              <button onClick={() => setAddModalOpen(false)} className="text-neutral-600 hover:text-black">
+              <h3 className="font-bold text-lg text-slate-900">Add Diamond Solitaire / Parcel</h3>
+              <button onClick={() => setAddModalOpen(false)} className="text-slate-600 hover:text-slate-700">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleAddDiamond} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Certifying Lab</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Certifying Lab</label>
                   <select
                     value={newDiamond.certLab}
                     onChange={(e) => setNewDiamond({ ...newDiamond, certLab: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm bg-white/[0.55] backdrop-blur-xl"
                   >
                     <option>GIA</option>
                     <option>IGI</option>
@@ -3051,24 +3051,24 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Dossier / Lot #</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Dossier / Lot #</label>
                   <input
                     type="text"
                     required
                     placeholder="GIA-74910283"
                     value={newDiamond.certNumber}
                     onChange={(e) => setNewDiamond({ ...newDiamond, certNumber: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Shape</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Shape</label>
                   <select
                     value={newDiamond.shape}
                     onChange={(e) => setNewDiamond({ ...newDiamond, shape: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm bg-white/[0.55] backdrop-blur-xl"
                   >
                     <option>Round</option>
                     <option>Oval</option>
@@ -3078,7 +3078,7 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Carats (ct)</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Carats (ct)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -3086,11 +3086,11 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
                     required
                     value={newDiamond.carats}
                     onChange={(e) => setNewDiamond({ ...newDiamond, carats: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Cost / Carat (AED)</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Cost / Carat (AED)</label>
                   <input
                     type="number"
                     step="10"
@@ -3098,17 +3098,17 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
                     required
                     value={newDiamond.costPerCarat}
                     onChange={(e) => setNewDiamond({ ...newDiamond, costPerCarat: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Color</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Color</label>
                   <select
                     value={newDiamond.color}
                     onChange={(e) => setNewDiamond({ ...newDiamond, color: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm bg-white font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm bg-white/[0.55] backdrop-blur-xl font-mono"
                   >
                     {['D', 'E', 'F', 'G', 'H', 'I', 'J', 'E-F'].map((c) => (
                       <option key={c}>{c}</option>
@@ -3116,11 +3116,11 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Clarity</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Clarity</label>
                   <select
                     value={newDiamond.clarity}
                     onChange={(e) => setNewDiamond({ ...newDiamond, clarity: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm bg-white font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm bg-white/[0.55] backdrop-blur-xl font-mono"
                   >
                     {['IF', 'VVS1', 'VVS2', 'VS1', 'VS2', 'VVS1-VVS2'].map((cl) => (
                       <option key={cl}>{cl}</option>
@@ -3128,12 +3128,12 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-800 mb-1">Vault Location</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Vault Location</label>
                   <input
                     type="text"
                     value={newDiamond.vaultLocation}
                     onChange={(e) => setNewDiamond({ ...newDiamond, vaultLocation: e.target.value })}
-                    className="w-full px-3 py-2  border-2 border-black text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm"
                   />
                 </div>
               </div>
@@ -3141,13 +3141,13 @@ function DiamondStockModule({ appState, setAppState, showToast }) {
                 <button
                   type="button"
                   onClick={() => setAddModalOpen(false)}
-                  className="px-4 py-2  text-sm text-neutral-800 hover:bg-[#E8E8DF]"
+                  className="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-white/50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2  text-sm font-semibold bg-[#38BDF8] text-black hover:bg-[#0EA5E9]"
+                  className="px-5 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-sky-400 to-cyan-500 text-white hover:from-sky-300 hover:to-cyan-400"
                 >
                   Add to Diamond Vault
                 </button>
@@ -3257,15 +3257,15 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-black">Old Jewellery, Scrap Gold & Refining Desk</h2>
-          <p className="text-sm text-neutral-700 mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Old Jewellery, Scrap Gold & Refining Desk</h2>
+          <p className="text-sm text-slate-600 mt-0.5">
             XRF/Touchstone assay buyback calculator, melting deduction tracking, and refinery bar conversion.
           </p>
         </div>
         <button
           onClick={handleSendBatchToRefinery}
           disabled={vaultLots.length === 0}
-          className="inline-flex items-center gap-2 px-4 py-2.5  bg-[#FFD43B] hover:bg-[#FFC300] disabled:bg-neutral-300 text-black text-sm font-semibold shadow-brutal"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 disabled:bg-slate-300 text-white text-sm font-semibold shadow-[0_6px_22px_rgba(31,38,135,0.12)]"
         >
           <Flame className="w-4 h-4" />
           Send Vault Batch to Refinery ({fmtGrams(totalVaultFine)})
@@ -3275,41 +3275,41 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
       {/* Main Split Grid: Assay Calculator + Meltable Vault */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Interactive Old Gold Assay & Buyback Calculator */}
-        <div className="xl:col-span-5 bg-white  border-2 border-black shadow-brutal overflow-hidden">
-          <div className="bg-black text-white px-5 py-4 border-b-2 border-black">
+        <div className="xl:col-span-5 bg-white/[0.55] backdrop-blur-xl rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] overflow-hidden">
+          <div className="bg-slate-900/60 backdrop-blur-2xl text-white px-5 py-4 border-b border-white/10">
             <h3 className="font-bold text-base flex items-center gap-2">
-              <Scale className="w-4 h-4 text-[#FFD43B]" />
+              <Scale className="w-4 h-4 text-amber-400" />
               Old Gold Assay & Buyback Calculator
             </h3>
-            <p className="text-xs text-neutral-300 mt-0.5">Live 24K Spot Reference: {fmtAED(rates['24K'])} / g</p>
+            <p className="text-xs text-slate-300 mt-0.5">Live 24K Spot Reference: {fmtAED(rates['24K'])} / g</p>
           </div>
 
           <form onSubmit={handlePostScrapPurchase} className="p-5 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-neutral-800 mb-1">Customer / Trade-In Source</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Customer / Trade-In Source</label>
               <input
                 type="text"
                 required
                 value={source}
                 onChange={(e) => setSource(e.target.value)}
-                className="w-full px-3 py-2  border-2 border-black text-sm"
+                className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-neutral-800 mb-1">Old Jewellery Description</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Old Jewellery Description</label>
               <input
                 type="text"
                 required
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2  border-2 border-black text-sm"
+                className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-neutral-800 mb-1">Gross Weight (g)</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Gross Weight (g)</label>
                 <input
                   type="number"
                   step="0.001"
@@ -3317,11 +3317,11 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
                   required
                   value={grossWeight}
                   onChange={(e) => setGrossWeight(e.target.value)}
-                  className="w-full px-3 py-2  border-2 border-black text-sm font-mono font-bold"
+                  className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono font-bold"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-neutral-800 mb-1">Tested Purity (%)</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Tested Purity (%)</label>
                 <div className="flex gap-1.5">
                   <input
                     type="number"
@@ -3331,7 +3331,7 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
                     required
                     value={testedPurityPct}
                     onChange={(e) => setTestedPurityPct(e.target.value)}
-                    className="w-full px-3 py-2  border-2 border-black text-sm font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono font-bold"
                   />
                 </div>
               </div>
@@ -3339,7 +3339,7 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
 
             {/* Quick Karat Purity Buttons */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] text-neutral-600 mr-1">Quick Fineness:</span>
+              <span className="text-[11px] text-slate-600 mr-1">Quick Fineness:</span>
               {[
                 { label: '22K (91.6%)', val: '91.6' },
                 { label: '21K (87.5%)', val: '87.5' },
@@ -3349,7 +3349,7 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
                   key={preset.label}
                   type="button"
                   onClick={() => setTestedPurityPct(preset.val)}
-                  className="px-2.5 py-1  bg-[#EFEFE8] hover:bg-[#FFC300] text-[11px] font-mono font-semibold text-neutral-900"
+                  className="px-2.5 py-1 rounded-lg bg-white/40 hover:bg-amber-300/30 text-[11px] font-mono font-semibold text-slate-700"
                 >
                   {preset.label}
                 </button>
@@ -3358,7 +3358,7 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-neutral-800 mb-1">Melting / Refining Loss (%)</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Melting / Refining Loss (%)</label>
                 <input
                   type="number"
                   step="0.1"
@@ -3366,11 +3366,11 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
                   max="20"
                   value={meltingLossPct}
                   onChange={(e) => setMeltingLossPct(e.target.value)}
-                  className="w-full px-3 py-2  border-2 border-black text-sm font-mono"
+                  className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-neutral-800 mb-1">Buyback Spread (%)</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Buyback Spread (%)</label>
                 <input
                   type="number"
                   step="0.1"
@@ -3378,30 +3378,30 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
                   max="25"
                   value={payoutMarginPct}
                   onChange={(e) => setPayoutMarginPct(e.target.value)}
-                  className="w-full px-3 py-2  border-2 border-black text-sm font-mono"
+                  className="w-full px-3 py-2 rounded-xl border border-white/[0.45] text-sm font-mono"
                 />
               </div>
             </div>
 
             {/* Calculated Output Summary */}
-            <div className="bg-[#FFE066] border-2 border-black  p-4 space-y-2">
+            <div className="bg-amber-400/20 border border-amber-400/30 rounded-xl p-4 space-y-2">
               <div className="flex justify-between text-xs">
-                <span className="text-black/70">Net Fine Gold Recovered (24K):</span>
-                <span className="font-mono font-bold text-black">{fmtGrams(assayCalc.netFineRecovered)}</span>
+                <span className="text-amber-900/80">Net Fine Gold Recovered (24K):</span>
+                <span className="font-mono font-bold text-amber-950">{fmtGrams(assayCalc.netFineRecovered)}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-black/70">Effective Buyback Rate:</span>
-                <span className="font-mono font-semibold text-black">{fmtAED(assayCalc.effectiveRate)} / g</span>
+                <span className="text-amber-900/80">Effective Buyback Rate:</span>
+                <span className="font-mono font-semibold text-amber-900">{fmtAED(assayCalc.effectiveRate)} / g</span>
               </div>
-              <div className="pt-2 border-t-2 border-black flex justify-between items-center">
-                <span className="text-xs font-bold uppercase text-black">Customer Payout (AED):</span>
-                <span className="text-lg font-bold font-mono text-black">{fmtAED(assayCalc.buybackPayoutAED)}</span>
+              <div className="pt-2 border-t border-amber-400/30 flex justify-between items-center">
+                <span className="text-xs font-bold uppercase text-amber-900">Customer Payout (AED):</span>
+                <span className="text-lg font-bold font-mono text-slate-900">{fmtAED(assayCalc.buybackPayoutAED)}</span>
               </div>
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 px-4  bg-black hover:bg-neutral-800 text-white text-sm font-semibold shadow-brutal transition-all"
+              className="w-full py-3 px-4 rounded-xl bg-slate-900/80 hover:bg-white/[0.15] text-white text-sm font-semibold shadow-[0_6px_22px_rgba(31,38,135,0.12)] transition-all"
             >
               Post Scrap Purchase to Daybook
             </button>
@@ -3409,13 +3409,13 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
         </div>
 
         {/* Meltable Scrap Vault Inventory Table */}
-        <div className="xl:col-span-7 bg-white  border-2 border-black shadow-brutal overflow-hidden flex flex-col">
-          <div className="px-6 py-4 border-b-2 border-black flex items-center justify-between">
+        <div className="xl:col-span-7 bg-white/[0.55] backdrop-blur-xl rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.12)] overflow-hidden flex flex-col">
+          <div className="px-6 py-4 border-b border-white/40 flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-black">Scrap & Meltable Gold Vault Ledger</h3>
-              <p className="text-xs text-neutral-700">Tracked separately from hallmark finished inventory until refined</p>
+              <h3 className="font-bold text-slate-900">Scrap & Meltable Gold Vault Ledger</h3>
+              <p className="text-xs text-slate-600">Tracked separately from hallmark finished inventory until refined</p>
             </div>
-            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#FDBA74] text-black border-2 border-black">
+            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-orange-400/20 text-orange-700 border border-orange-400/[0.35]">
               {vaultLots.length} Active Lots
             </span>
           </div>
@@ -3423,7 +3423,7 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
           <div className="overflow-x-auto flex-1">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#FFF6D6] text-neutral-700 uppercase tracking-wider border-b-2 border-black">
+                <tr className="bg-white/25 text-slate-600 uppercase tracking-wider border-b border-white/[0.55]">
                   <th className="py-3 px-4">Lot ID</th>
                   <th className="py-3 px-4">Source / Description</th>
                   <th className="py-3 px-3 text-right">Gross (g)</th>
@@ -3433,17 +3433,17 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
                   <th className="py-3 px-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black">
+              <tbody className="divide-y divide-white/30">
                 {appState.scrapLots.map((lot) => (
-                  <tr key={lot.id} className="hover:bg-[#FFF3BF]">
-                    <td className="py-3.5 px-4 font-mono font-bold text-black">{lot.id}</td>
+                  <tr key={lot.id} className="hover:bg-white/25">
+                    <td className="py-3.5 px-4 font-mono font-bold text-slate-800">{lot.id}</td>
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-black">{lot.source}</div>
-                      <div className="text-[11px] text-neutral-700">{lot.description}</div>
+                      <div className="font-semibold text-slate-900">{lot.source}</div>
+                      <div className="text-[11px] text-slate-600">{lot.description}</div>
                     </td>
                     <td className="py-3.5 px-3 text-right font-mono tabular-nums">{lot.grossWeight.toFixed(3)}</td>
                     <td className="py-3.5 px-3 text-right font-mono">{lot.testedPurityPct}%</td>
-                    <td className="py-3.5 px-3 text-right font-mono tabular-nums font-bold text-black">
+                    <td className="py-3.5 px-3 text-right font-mono tabular-nums font-bold text-amber-700">
                       {lot.netFineRecovered.toFixed(3)}
                     </td>
                     <td className="py-3.5 px-4 text-right font-mono tabular-nums font-semibold">
@@ -3453,8 +3453,8 @@ function ScrapRefiningModule({ appState, setAppState, rates, addDaybookEntry, sh
                       <span
                         className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                           lot.status === 'In Melting Vault'
-                            ? 'bg-[#FDBA74] text-black border-2 border-black'
-                            : 'bg-[#86EFAC] text-emerald-700 border-2 border-black'
+                            ? 'bg-orange-400/20 text-orange-700 border border-orange-400/[0.35]'
+                            : 'bg-emerald-400/20 text-emerald-700 border border-emerald-400/[0.35]'
                         }`}
                       >
                         {lot.status}

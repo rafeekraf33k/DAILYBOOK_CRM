@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -16,15 +16,9 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ['"Archivo"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-              display: ['"Archivo Black"', '"Archivo"', 'sans-serif']
-            },
-            boxShadow: {
-              brutal: '4px 4px 0 0 #000',
-              'brutal-sm': '2px 2px 0 0 #000',
-              'brutal-lg': '6px 6px 0 0 #000',
-              'brutal-xl': '8px 8px 0 0 #000'
+              sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              display: ['"Sora"', '"Plus Jakarta Sans"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
             }
           }
         }
@@ -34,48 +28,69 @@
       :root { color-scheme: light; }
       html, body { margin: 0; min-height: 100%; }
       body {
-        font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
-        color: #000;
-        background-color: #FFD43B;
-        background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1.2px, transparent 1.2px);
-        background-size: 22px 22px;
+        font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+        color: #0f172a;
+        background-color: #c7d2fe;
+        background-image:
+          radial-gradient(at 12% 16%, rgba(129, 140, 248, 0.95) 0px, transparent 55%),
+          radial-gradient(at 88% 10%, rgba(244, 114, 182, 0.85) 0px, transparent 50%),
+          radial-gradient(at 80% 84%, rgba(56, 189, 248, 0.9) 0px, transparent 55%),
+          radial-gradient(at 14% 88%, rgba(167, 243, 208, 0.85) 0px, transparent 50%),
+          linear-gradient(135deg, #c7d2fe 0%, #e9d5ff 35%, #fbcfe8 65%, #bae6fd 100%);
+        background-attachment: fixed;
       }
+      /* Slowly drifting aurora blobs behind the glass */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -20%;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 25% 30%, rgba(99, 102, 241, 0.55), transparent 42%),
+          radial-gradient(circle at 75% 25%, rgba(236, 72, 153, 0.42), transparent 40%),
+          radial-gradient(circle at 65% 75%, rgba(14, 165, 233, 0.48), transparent 42%),
+          radial-gradient(circle at 20% 80%, rgba(45, 212, 191, 0.42), transparent 40%);
+        filter: blur(40px);
+        animation: aurora 24s ease-in-out infinite alternate;
+        will-change: transform;
+      }
+      @keyframes aurora {
+        0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+        100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+      }
+      #root { position: relative; z-index: 1; }
       h1, h2, h3 {
-        font-family: "Archivo Black", "Archivo", sans-serif;
-        font-weight: 400 !important;
-        letter-spacing: -0.01em;
+        font-family: "Sora", "Plus Jakarta Sans", sans-serif;
+        letter-spacing: -0.02em;
       }
-      h2 { text-transform: uppercase; }
-      ::selection { background: #000; color: #FFD43B; }
+      ::selection { background: rgba(99, 102, 241, 0.85); color: #fff; }
       input:focus, select:focus, textarea:focus {
         outline: none;
-        box-shadow: 4px 4px 0 0 #000;
-        background-color: #FFFDE7;
+        border-color: rgba(129, 140, 248, 0.85);
+        box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.25);
+        background-color: rgba(255, 255, 255, 0.72);
       }
-      input[type="checkbox"]:focus { box-shadow: none; }
-      option { color: #000; background: #fff; }
-      /* Neobrutalist buttons inside the workspace (not sidebar) */
-      main button[class*="bg-"] {
-        border: 2px solid #000;
-        box-shadow: 4px 4px 0 0 #000;
-        transition: transform 0.08s ease, box-shadow 0.08s ease;
+      input[type="checkbox"]:focus { box-shadow: none; background-color: transparent; }
+      option { color: #0f172a; background: #fff; }
+      button { transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease; }
+      button:not(:disabled):active { transform: scale(0.97); }
+      main a { transition: transform 0.18s ease; }
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.15); }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(99, 102, 241, 0.5);
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
       }
-      main button[class*="bg-"]:hover:not(:disabled) {
-        transform: translate(-2px, -2px);
-        box-shadow: 6px 6px 0 0 #000;
+      ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.78); background-clip: content-box; }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .backdrop-blur-xl, .backdrop-blur-2xl, .backdrop-blur-md { background-color: rgba(255, 255, 255, 0.85) !important; }
       }
-      main button[class*="bg-"]:active:not(:disabled) {
-        transform: translate(2px, 2px);
-        box-shadow: 2px 2px 0 0 #000;
-      }
-      main button[class*="bg-"]:disabled { opacity: 0.55; box-shadow: none; }
-      .cursor-pointer { transition: transform 0.1s ease, box-shadow 0.1s ease; }
-      .cursor-pointer:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 #000 !important; }
-      ::-webkit-scrollbar { width: 12px; height: 12px; }
-      ::-webkit-scrollbar-track { background: #FFE066; }
-      ::-webkit-scrollbar-thumb { background: #000; border: 2px solid #FFE066; }
       @media (prefers-reduced-motion: reduce) {
-        * { transition: none !important; animation: none !important; }
+        body::before { animation: none; }
+        *, *::before, *::after { transition: none !important; }
       }
     </style>
   </head>
