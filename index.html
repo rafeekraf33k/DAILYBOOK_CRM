@@ -1,5 +1,86 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><script src="https://cdn.tailwindcss.com"></script><title>Daybook CRM</title></head>
-  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daybook CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Archivo"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+              display: ['"Archivo Black"', '"Archivo"', 'sans-serif']
+            },
+            boxShadow: {
+              brutal: '4px 4px 0 0 #000',
+              'brutal-sm': '2px 2px 0 0 #000',
+              'brutal-lg': '6px 6px 0 0 #000',
+              'brutal-xl': '8px 8px 0 0 #000'
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      :root { color-scheme: light; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+        color: #000;
+        background-color: #FFD43B;
+        background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1.2px, transparent 1.2px);
+        background-size: 22px 22px;
+      }
+      h1, h2, h3 {
+        font-family: "Archivo Black", "Archivo", sans-serif;
+        font-weight: 400 !important;
+        letter-spacing: -0.01em;
+      }
+      h2 { text-transform: uppercase; }
+      ::selection { background: #000; color: #FFD43B; }
+      input:focus, select:focus, textarea:focus {
+        outline: none;
+        box-shadow: 4px 4px 0 0 #000;
+        background-color: #FFFDE7;
+      }
+      input[type="checkbox"]:focus { box-shadow: none; }
+      option { color: #000; background: #fff; }
+      /* Neobrutalist buttons inside the workspace (not sidebar) */
+      main button[class*="bg-"] {
+        border: 2px solid #000;
+        box-shadow: 4px 4px 0 0 #000;
+        transition: transform 0.08s ease, box-shadow 0.08s ease;
+      }
+      main button[class*="bg-"]:hover:not(:disabled) {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 0 #000;
+      }
+      main button[class*="bg-"]:active:not(:disabled) {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 0 #000;
+      }
+      main button[class*="bg-"]:disabled { opacity: 0.55; box-shadow: none; }
+      .cursor-pointer { transition: transform 0.1s ease, box-shadow 0.1s ease; }
+      .cursor-pointer:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 #000 !important; }
+      ::-webkit-scrollbar { width: 12px; height: 12px; }
+      ::-webkit-scrollbar-track { background: #FFE066; }
+      ::-webkit-scrollbar-thumb { background: #000; border: 2px solid #FFE066; }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
