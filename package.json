@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:standalone": "vite build && node scripts/build-standalone.mjs",
     "check": "esbuild src/App.tsx --loader:.tsx=tsx --log-level=error --outfile=NUL"
   },
   "dependencies": {
